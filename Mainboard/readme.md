@@ -17,29 +17,13 @@
 
 Toàn bộ các file cần thiết cho việc sản xuất và lắp ráp được lưu trữ tại đây, với quy tắc đặt tên theo phiên bản ngày xuất (Ví dụ: `2026-06-29`).
 
-| Tên File / Định dạng | Chức năng & Mục đích sử dụng |
+| File | Chức năng & Mục đích sử dụng |
 | :--- | :--- |
-| **`LBoizPnP_Schematic_*.pdf`** | **Sơ đồ nguyên lý:** Dùng để tra cứu mạch, kiểm tra logic kết nối và debug tín hiệu điện. |
-| **`LBoizPnP_BlockDiagram_*.pdf`**| **Sơ đồ khối:** Hiển thị tổng quan luồng điện áp và kiến trúc giao tiếp của các phân hệ trên bo. |
-| **`LBoizPnP_Gerber_*.zip`** | **File sản xuất PCB:** Gói gọn toàn bộ các lớp mạch (Đồng, lụa, mặt nạ hàn). Nén sẵn để upload trực tiếp lên JLCPCB, PCBWay... |
-| **`LBoizPnP_BOM_*.xlsx`** | **Danh sách linh kiện (Bill of Materials):** Đã được chuẩn hóa định dạng, chứa cột MPN và Số lượng, sẵn sàng nạp vào công cụ BOM Tool của LCSC/JLCPCB. |
-| **`LBoizPnP_AssemblyTop_*.pdf`** | **Bản vẽ lắp ráp (Mặt Top):** Sơ đồ linh kiện loại bỏ các thông số Value thừa, giúp định vị nhanh chân cắm và chiều linh kiện khi hàn tay. |
-| **`LBoizPnP_DrillMap_*.pdf`** | **Bản đồ mũi khoan:** Bảng mô tả chi tiết đường kính và tọa độ các lỗ xuyên hole/via trên mạch. |
-| **`LBoizPnP_3DPCB_*.step`** | **Mô hình 3D (STEP):** Bo mạch hoàn chỉnh dạng 3D khối đặc, dùng để import vào SolidWorks/Fusion360 khi thiết kế vỏ hộp bảo vệ. |
+| **Schematic** | **Sơ đồ nguyên lý:** Dùng để tra cứu mạch, kiểm tra logic kết nối và debug tín hiệu điện. |
+| **BlockDiagram**| **Sơ đồ khối:** Hiển thị tổng quan luồng điện áp và kiến trúc giao tiếp của các phân hệ trên bo. |
+| **Gerber** | **File sản xuất PCB:** Gói gọn toàn bộ các lớp mạch (Đồng, lụa, mặt nạ hàn). Nén sẵn để upload trực tiếp lên JLCPCB, PCBWay... |
+| **BOM** | **Danh sách linh kiện (Bill of Materials):** Đã được chuẩn hóa định dạng, chứa cột MPN và Số lượng, sẵn sàng nạp vào công cụ BOM Tool của LCSC/JLCPCB. |
+| **AssemblyTop** | **Bản vẽ lắp ráp (Mặt Top):** Sơ đồ linh kiện loại bỏ các thông số Value thừa, giúp định vị nhanh chân cắm và chiều linh kiện khi hàn tay. |
+| **DrillMap** | **Bản đồ mũi khoan:** Bảng mô tả chi tiết đường kính và tọa độ các lỗ xuyên hole/via trên mạch. |
+| **3DPCB** | **Mô hình 3D (STEP):** Bo mạch hoàn chỉnh dạng 3D khối đặc, dùng để import vào SolidWorks/Fusion360 khi thiết kế vỏ hộp bảo vệ. |
 
----
-
-## 🏭 Hướng dẫn Đặt mạch & Lắp ráp (Fabrication Guide)
-
-### 1. Đặt làm phíp đồng (PCB Fabrication)
-* Sử dụng file **`LBoizPnP_Gerber_*.zip`**.
-* Cấu hình khuyên dùng: FR4, độ dày 1.6mm, Copper Weight 1oz. Có thể chọn màu mặt nạ hàn (Solder mask) tùy thích.
-
-### 2. Mua sắm linh kiện (Sourcing)
-* Tải file **`LBoizPnP_BOM_*.xlsx`** lên hệ thống LCSC.
-* Map (ghép) cột `MPN` trong file với hệ thống của LCSC để tự động thêm toàn bộ linh kiện chuẩn xác vào giỏ hàng.
-
-### 3. Lắp ráp & Kiểm tra (Assembly & Bring-up)
-* Khi bo mạch về, hãy hàn khối Nguồn (Input, Cầu chì, Diode SS56, IC Buck) trước tiên.
-* Dùng đồng hồ VOM đo ngắt mạch (Continuity) tại các chân GND và 5V/24V trước khi cấp điện.
-* Cấp nguồn 24V và kiểm tra đèn LED báo nguồn. Mở file **`LBoizPnP_AssemblyTop_*.pdf`** trên máy tính/tablet để soi vị trí các linh kiện dán (SMD) và tiếp tục hàn hoàn thiện.
