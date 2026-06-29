@@ -1,4 +1,4 @@
-# 🏭 LittalBoizPnP Machine Project
+# 🏭 LBoizPnP Machine Project
 
 ## 📊 1. Tiến độ Thực tế Dự án (Project Status Tracking)
 
