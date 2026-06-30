@@ -15,8 +15,6 @@
 
 ## 📁 Cấu trúc thư mục & File thiết kế (Release Files)
 
-Toàn bộ các file cần thiết cho việc sản xuất và lắp ráp được lưu trữ tại đây, với quy tắc đặt tên theo phiên bản ngày xuất (Ví dụ: `2026-06-29`).
-
 | File | Chức năng & Mục đích sử dụng |
 | :--- | :--- |
 | **Schematic** | **Sơ đồ nguyên lý:** Dùng để tra cứu mạch, kiểm tra logic kết nối và debug tín hiệu điện. |
