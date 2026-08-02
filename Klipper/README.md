@@ -8,7 +8,7 @@ Tài liệu này hướng dẫn chi tiết các bước chuẩn bị môi trư�
 
 **Công cụ cài đặt khuyến nghị:**
 Bạn nên sử dụng **KIAUH** (Klipper Installation And Update Helper) để cài đặt toàn bộ Klipper, Moonraker và giao diện quản lý một cách sạch sẽ, đầy đủ nhất.
-*   👉 **Link tải và hướng dẫn KIAUH:** [KIAUH GitHub Repository](https://github.com/dw-0/kiauh)
+*   **Link tải và hướng dẫn KIAUH:** [KIAUH GitHub Repository](https://github.com/dw-0/kiauh)
 
 **Cài đặt thư viện Python (Dependencies):**
 Trước khi chạy script cầu nối, bạn cần cài đặt các thư viện không đồng bộ cho Bridge bằng cách chạy lệnh sau trên Pi:
@@ -37,7 +37,7 @@ Thao tác nạp file cấu hình cơ khí rất đơn giản thông qua giao di�
 
 Bạn cần đưa file thực thi của Bridge vào đúng thư mục của hệ điều hành trên Pi:
 
-1. Mở phần mềm **WinSCP**, đăng nhập vào Pi bằng **IP**, **Username** (thường là `pi`) và **Password**.
+1. Mở phần mềm **WinSCP** và kết nối đến máy đã cài Klipper.
 2. Ở cửa sổ bên phải của phần mềm (hiển thị dữ liệu trên Pi), điều hướng đến thư mục: `/home/pi/`.
 3. Kéo và thả file script cầu nối (ví dụ: `pnp_klipper_bridge.py`) từ máy tính của bạn sang thư mục `/home/pi/` này.
 
