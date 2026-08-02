@@ -8,7 +8,7 @@ Tài liệu này hướng dẫn chi tiết các bước chuẩn bị môi trư�
 
 **Công cụ cài đặt khuyến nghị:**
 Bạn nên sử dụng **KIAUH** (Klipper Installation And Update Helper) để cài đặt toàn bộ Klipper, Moonraker và giao diện quản lý một cách sạch sẽ, đầy đủ nhất.
-*   👉 **Link tải và hướng dẫn KIAUH:** [KIAUH GitHub Repository](https://github.com/dw-0/kiauh)
+*   **Link tải và hướng dẫn KIAUH:** [KIAUH GitHub Repository](https://github.com/dw-0/kiauh)
 
 **Cài đặt thư viện Python (Dependencies):**
 Trước khi chạy script cầu nối, bạn cần cài đặt các thư viện không đồng bộ cho Bridge bằng cách chạy lệnh sau trên Pi:
