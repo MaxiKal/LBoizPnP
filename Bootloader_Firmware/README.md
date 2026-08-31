@@ -18,9 +18,12 @@ Hướng dẫn này mô tả toàn bộ quy trình cài đặt và nạp firmwar
 ## 1. Chuẩn bị và cập nhật thư viện cần thiết
 
 **Phần cứng:**
+
+![Mạch nạp FT232RL](images/image0.png)
 - Mạch nạp FT232RL
 
 **Phần mềm (Windows):**
+
 - [Flash Magic](https://www.flashmagictool.com/)
 - [WinSCP](https://winscp.net/)
 
@@ -34,6 +37,7 @@ sudo raspi-config
 ```
 
 Trong `raspi-config`:
+
 1. Chọn **3: Interface Options**
 2. Chọn **6: Serial Port**
 3. *Would you like a login shell to be accessible over serial?* → chọn **No**
@@ -98,12 +102,12 @@ make menuconfig
 
 Trong `menuconfig`, cấu hình như sau:
 
-| Mục | Giá trị |
-|---|---|
-| Microcontroller Architecture | `LPC176x` |
-| Processor model | `LPC1769 (120MHz)` |
-| Build Katapult deployment application | `Do not build` |
-| Communication interface | `UART (P0.3/P0.2)` |
+| Mục                                   | Giá trị            |
+| ------------------------------------- | ------------------ |
+| Microcontroller Architecture          | `LPC176x`          |
+| Processor model                       | `LPC1769 (120MHz)` |
+| Build Katapult deployment application | `Do not build`     |
+| Communication interface               | `UART (P0.3/P0.2)` |
 
 Sau đó build:
 
@@ -113,6 +117,7 @@ make
 ```
 
 **Chuyển file bằng WinSCP:**
+
 1. Truy cập vào Raspberry Pi qua WinSCP.
 2. Trỏ đến thư mục `/home/pi/katapult/out`.
 3. Copy file `katapult.bin` về máy Windows.
@@ -128,28 +133,29 @@ make
 Kết nối mạch FT232RL với board LBoiz:
 
 | FT232RL | LBoiz |
-|---|---|
-| GND | GND |
-| TX | RX |
-| RX | TX |
+| ------- | ----- |
+| GND     | GND   |
+| TX      | RX    |
+| RX      | TX    |
 
 Cấp nguồn **+24V** cho mạch LBoiz.
 
 **Đưa mạch vào chế độ ISP:**
+
 1. Nhấn giữ nút **Boot**.
 2. Nhấn **Reset** (vẫn giữ nút Boot).
 3. Nhả **Reset**, sau đó nhả **Boot**.
 
 **Cấu hình Flash Magic:**
 
-| Thông số | Giá trị |
-|---|---|
-| Device | `LPC1769` |
-| Serial Port | Cổng COM tương ứng với FT232RL |
-| Baudrate | `57600` |
-| Erase | `Sectors used by file` |
-| Firmware | Trỏ đến file `DFU-Bootloader.hex` |
-| Options | Tick chọn `Verify after Programming` |
+| Thông số    | Giá trị                              |
+| ----------- | ------------------------------------ |
+| Device      | `LPC1769`                            |
+| Serial Port | Cổng COM tương ứng với FT232RL       |
+| Baudrate    | `57600`                              |
+| Erase       | `Sectors used by file`               |
+| Firmware    | Trỏ đến file `DFU-Bootloader.hex`    |
+| Options     | Tick chọn `Verify after Programming` |
 
 Nhấn **Start** và chờ quá trình flash bootloader hoàn tất, sau đó nhấn **Reset** trên mạch LBoiz.
 
@@ -182,12 +188,12 @@ make menuconfig
 
 Cấu hình như sau:
 
-| Mục | Giá trị |
-|---|---|
-| Microcontroller Architecture | `LPC176x` |
-| Processor model | `LPC1769 (120MHz)` |
-| Bootloader offset | `16KiB` |
-| Communication interface | `USB` |
+| Mục                          | Giá trị            |
+| ---------------------------- | ------------------ |
+| Microcontroller Architecture | `LPC176x`          |
+| Processor model              | `LPC1769 (120MHz)` |
+| Bootloader offset            | `16KiB`            |
+| Communication interface      | `USB`              |
 
 ```bash
 make clean
@@ -205,10 +211,10 @@ make
 Kết nối Raspberry Pi với mạch LBoiz:
 
 | Raspberry Pi | LBoiz |
-|---|---|
-| GND | GND |
-| TX | RX |
-| RX | TX |
+| ------------ | ----- |
+| GND          | GND   |
+| TX           | RX    |
+| RX           | TX    |
 
 Cài thư viện Python serial:
 
@@ -230,10 +236,13 @@ Sau khi nạp thành công, nhấn **Reset** trên mạch LBoiz.
 
 - **Treo ở dòng "Attempting to connect to bootloader"** → Nhấn nút **Reset** trên mạch LBoiz.
 - **Lỗi `FlashError: Serial device /dev/ttyAMA0 in use`** → Do Klipper đang chiếm cổng serial. Khắc phục:
+  
   ```bash
   sudo systemctl stop klipper
   ```
+  
   Sau đó flash lại firmware, rồi khởi động lại Klipper:
+  
   ```bash
   sudo systemctl start klipper
   ```
