@@ -4,14 +4,15 @@
 	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -6 -3.5 0)
+		(at -4.8 -3 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "6d4ccbd9-d985-441b-99d3-bc2fd087c34a")
+		(uuid "477aa5c5-46d9-4a84-9706-9ccebe7ec01e")
 		(effects
 			(font
-				(size 1 1)
-				(thickness 0.1)
+				(size 1.5 1.5)
+				(thickness 0.375)
+				(bold yes)
 			)
 		)
 	)
@@ -19,7 +20,7 @@
 		(at 0 -3.4 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "947f700f-5f93-45ac-a583-010bb096428f")
+		(uuid "fb362190-5109-4c9d-8dbd-9614f3223aaf")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +33,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "9f66fc2a-b386-4df6-abf3-eb157a937d87")
+		(uuid "2e513bb2-109e-4b3d-8918-356230a2fd85")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +46,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "4625f857-7367-41d5-b514-c7566de92ce7")
+		(uuid "b741ee87-eb09-49ec-ae42-b7d06c7aa40e")
 		(effects
 			(font
 				(size 1 1)
@@ -64,7 +65,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "352d8c5e-4505-41cb-93b5-eba54dc328e3")
+		(uuid "fbe16b63-8051-4971-846a-84d3eb6a5540")
 	)
 	(fp_circle
 		(center 0 0)
@@ -75,24 +76,35 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "abe4b223-6612-49c5-bd93-f97ff6c15a7f")
+		(uuid "eab18898-df8f-4ce9-9ad8-e99fe25d1772")
 	)
 	(fp_rect
 		(start -8.3 -4.5)
 		(end 8.3 4.5)
 		(stroke
 			(width 0.05)
-			(type default)
+			(type solid)
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "22657323-9d07-4334-afb3-f41e08ea9547")
+		(uuid "3a558997-b8d5-4957-befb-05e140cedd35")
+	)
+	(fp_rect
+		(start -8.1 -4.3)
+		(end 8.1 4.3)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "0971280a-d4f0-4098-b05c-bff9096006e1")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 3.6 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "21c37a33-7be0-472c-a63a-7e4382a96e0d")
+		(uuid "8ceec643-23aa-44bb-b6cd-16c7f1e67f46")
 		(effects
 			(font
 				(size 1 1)
@@ -104,21 +116,21 @@
 		(at 0 0)
 		(size 5.6 5.6)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "0eeae8c7-0576-4e6f-b864-bea70ce6a984")
+		(uuid "b69b38ae-0d1c-491e-87ba-95ba03d95c05")
 	)
 	(pad "1" smd roundrect
 		(at -6.4 1)
 		(size 3 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
-		(uuid "ec0d2338-d6f6-44c8-83f3-b22b99a0b470")
+		(uuid "5a3c00d8-424d-4435-99ef-ff50757f9697")
 	)
 	(pad "2" smd roundrect
 		(at 6.4 -1)
 		(size 3 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
-		(uuid "f8a0ace0-e2f9-468c-80c0-ea5d547df70b")
+		(uuid "ba5a72ad-909d-4f8e-b07f-6227fda8ec42")
 	)
 	(embedded_fonts no)
 	(model "D:/Workspace/Kicad_Library/MaxiK.pretty/HightPowerLED.step"
