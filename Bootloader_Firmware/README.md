@@ -11,6 +11,7 @@ Hướng dẫn này mô tả toàn bộ quy trình cài đặt và nạp firmwar
 - [5. Flash firmware Katapult](#5-flash-firmware-katapult)
 - [6. Cài đặt firmware Klipper](#6-cài-đặt-firmware-klipper)
 - [7. Flash cấu hình firmware](#7-flash-cấu-hình-firmware)
+- [8. Cài đặt file Bridge](#8-cài-đặt-file-bridge)
 - [Lưu ý / Xử lý lỗi thường gặp](#lưu-ý--xử-lý-lỗi-thường-gặp)
 
 ---
@@ -232,17 +233,71 @@ Sau khi nạp thành công, nhấn **Reset** trên mạch LBoiz.
 
 ---
 
+## 8. Cài đặt file Bridge
+ 
+Cài đặt thư viện `websockets` cho Python:
+ 
+```bash
+sudo apt update
+sudo apt install python3-websockets -y
+```
+ 
+Copy file `lboizbridge.py` vào thư mục `/home/pi`.
+ 
+**Cấp quyền thực thi:**
+ 
+```bash
+chmod +x /home/pi/lboizbridge.py
+```
+ 
+**Tạo service để tự khởi chạy:**
+ 
+```bash
+sudo nano /etc/systemd/system/lboizbridge.service
+```
+ 
+Dán nội dung sau vào file:
+ 
+```ini
+[Unit]
+Description=LboizBridge Python Service
+After=network.target
+ 
+[Service]
+ExecStart=/usr/bin/python3 /home/pi/lboizbridge.py
+WorkingDirectory=/home/pi
+Restart=always
+User=pi
+Environment=PYTHONUNBUFFERED=1
+ 
+[Install]
+WantedBy=multi-user.target
+```
+ 
+**Reload systemd và khởi động service:**
+ 
+```bash
+sudo systemctl daemon-reload
+sudo systemctl start lboizbridge
+sudo systemctl enable lboizbridge
+```
+ 
+**Kiểm tra trạng thái service:**
+ 
+```bash
+sudo systemctl status lboizbridge
+```
+ 
+---
+ 
 ## Lưu ý / Xử lý lỗi thường gặp
-
+ 
 - **Treo ở dòng "Attempting to connect to bootloader"** → Nhấn nút **Reset** trên mạch LBoiz.
 - **Lỗi `FlashError: Serial device /dev/ttyAMA0 in use`** → Do Klipper đang chiếm cổng serial. Khắc phục:
-  
-  ```bash
+```bash
   sudo systemctl stop klipper
-  ```
-  
+```
   Sau đó flash lại firmware, rồi khởi động lại Klipper:
-  
-  ```bash
+```bash
   sudo systemctl start klipper
-  ```
+```
