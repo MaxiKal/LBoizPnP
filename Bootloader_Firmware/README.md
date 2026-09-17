@@ -11,6 +11,7 @@ Hướng dẫn này mô tả toàn bộ quy trình cài đặt và nạp firmwar
 - [5. Flash firmware Katapult](#5-flash-firmware-katapult)
 - [6. Cài đặt firmware Klipper](#6-cài-đặt-firmware-klipper)
 - [7. Flash cấu hình firmware](#7-flash-cấu-hình-firmware)
+- [8. Cài đặt file Bridge](#8-cài-đặt-file-bridge)
 - [Lưu ý / Xử lý lỗi thường gặp](#lưu-ý--xử-lý-lỗi-thường-gặp)
 
 ---
