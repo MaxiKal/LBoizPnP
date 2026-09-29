@@ -11,8 +11,6 @@ Hướng dẫn này mô tả quy trình cài đặt và nạp firmware Klipper t
 | **Cổng serial** | `/dev/ttyAMA0` (UART của Raspberry Pi) | `/dev/ttyUSB0` (FT232RL) |
 | **Phù hợp khi** | Đã có Raspberry Pi chạy Klipper, dùng Windows để nạp bootloader | Chỉ có máy Linux, muốn nạp nhanh bằng dòng lệnh |
 
-> 👉 **Bấm vào tiêu đề của cách bạn muốn dùng bên dưới để mở hướng dẫn.**
-
 ---
 
 <details>
