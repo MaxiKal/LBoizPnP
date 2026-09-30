@@ -387,7 +387,7 @@ Cấp nguồn **+24V** cho mạch LBoiz.
 **Nạp bootloader** (chạy lệnh trong thư mục chứa file `DFU-Bootloader.hex`):
 
 ```bash
-lpc21isp -control -wipe -verify DFU-Bootloader.hex /dev/ttyUSB0 38400 12000
+lpc21isp -control -wipe DFU-Bootloader.hex /dev/ttyUSB0 38400 12000
 ```
 
 ### 7. Nạp Katapult
