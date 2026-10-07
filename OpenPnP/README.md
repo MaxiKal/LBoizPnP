@@ -97,7 +97,7 @@ R1206 / C1206 / C1210
 
 ## 2. Fiducial Pipelines
 
-FIDUCIAL-HOME_2
+FIDUCIAL-HOME_1
 
 ```xml
 <cv-pipeline>
