@@ -8,11 +8,10 @@ Dự án hiện đang được triển khai theo mô hình cơ điện tử song
 | :--- | :--- | :---: | :--- |
 | **Cơ khí (Mechanical)** | Thiết kế, gia công khung vỏ và cơ cấu chuyển động dựa trên LumenPnP; tối ưu hóa kích thước nhỏ gọn hơn bản gốc. | 🟢 **Hoàn thành** | Đã lắp ráp phần cứng khung trục cố định. |
 | **Phần mềm (Software Integration)** | Cài đặt Firmware Klipper, thiết lập kiến trúc Host-MCU và cấu hình giao tiếp đồng bộ với phần mềm OpenPnP. | 🟢 **Hoàn thành** | Giao tiếp API và xử lý chuỗi lệnh G-Code ổn định. |
-| **Triển khai Mạch SKR V1.4 (SKR V1.4 Integration)** | Đấu nối và cấu hình bo mạch BTT SKR V1.4 làm MCU điều khiển. Khai báo sơ đồ chân (pinout) cho driver động cơ, công tắc hành trình và thiết lập giao tiếp với Host. | 🟡 **Đang triển khai** | Đang sử dụng để kiểm thử phần cứng cơ khí và firmware Klipper trước khi có bo mạch tự thiết kế. |
-| **Thiết kế Mainboard (Custom PCB Design)** | Thiết kế Schematic và Layout bo mạch chủ trên KiCad. Tích hợp đế cắm driver động cơ bước TMC2209, khối nguồn hạ áp (Buck 24V sang 5V), hệ thống bảo vệ ngược cực và cụm điều khiển tải cảm (bơm, van). | 🟡 **Đang triển khai** | Đang tối ưu hóa Layout, chuẩn bị xuất file BOM/CPL để gia công SMT. |
-| **Vận hành Trục (Kinematics & Motion)** | Kiểm tra các trục chuyển động (X, Y, Z, C), hiệu chuẩn thông số bước (Step/mm), gia tốc (Acceleration) và công tắc hành trình (Endstops). | 🟡 **Đang thực hiện** | Đang tinh chỉnh độ rung động và độ chính xác lặp lại. |
+| **Thiết kế Mainboard (Custom PCB Design)** | Thiết kế Schematic và Layout bo mạch chủ trên KiCad. Tích hợp đế cắm driver động cơ bước TMC2209, khối nguồn hạ áp (Buck 24V sang 5V), hệ thống bảo vệ ngược cực và cụm điều khiển tải cảm (bơm, van). | 🟢 **Đang triển khai** | Đang tối ưu hóa Layout, chuẩn bị xuất file BOM/CPL để gia công SMT. |
+| **Vận hành Trục (Kinematics & Motion)** | Kiểm tra các trục chuyển động (X, Y, Z, C), hiệu chuẩn thông số bước (Step/mm), gia tốc (Acceleration) và công tắc hành trình (Endstops). | 🟢 **Đang thực hiện** | Đang tinh chỉnh độ rung động và độ chính xác lặp lại. |
 | **Hệ thống Cấp phôi (Feeder System)** | Thiết kế cơ khí, chế tạo và lập trình các cụm Feeder tự động đẩy băng linh kiện (Tape Feeders). | 🔴 **Chưa triển khai** | Sẽ bắt đầu sau khi hoàn thiện kiểm tra bộ khung và bo mạch. |
-| **Thị giác Máy (Computer Vision)** | Lắp đặt hệ thống Camera (Top & Bottom Vision), cấu hình OpenPnP nhận diện lỗ băng, viền linh kiện và căn chỉnh tọa độ. | 🔴 **Chưa triển khai** | Đợi hoàn thiện hệ thống cơ khí và cụm đầu hút. |
+| **Thị giác Máy (Computer Vision)** | Lắp đặt hệ thống Camera (Top & Bottom Vision), cấu hình OpenPnP nhận diện lỗ băng, viền linh kiện và căn chỉnh tọa độ. | 🟡 **Đang triển khai** | Đợi hoàn thiện hệ thống cơ khí và cụm đầu hút. |
 
 
 ## ⚙️ 2. Kiến trúc Hệ thống Tổng quan (System Architecture)
