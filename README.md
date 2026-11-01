@@ -1,6 +1,6 @@
 # 🏭 LBoizPnP Machine Project
 
-![Mainboard](images/LBoizPnP.png)
+![Mainboard](Images/LBoizPnP.png)
 
 ## 📊 1. Tiến độ Thực tế Dự án (Project Status Tracking)
 
