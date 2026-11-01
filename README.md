@@ -1,5 +1,7 @@
 # 🏭 LBoizPnP Machine Project
 
+![Mainboard](images/LBoizPnP.png)
+
 ## 📊 1. Tiến độ Thực tế Dự án (Project Status Tracking)
 
 Dự án hiện đang được triển khai theo mô hình cơ điện tử song song. Dưới đây là bảng phân rã trạng thái của từng phân hệ tính đến thời điểm hiện tại:
