@@ -18,7 +18,7 @@
   <a href="#getting-started">Bắt đầu</a> ·
   <a href="#resources">Tài liệu thiết kế</a> ·
   <a href="#status">Tiến độ</a> ·
-  <a href="#contributing">Đóng góp</a>
+  <a href="#credits">Ghi công</a>
 </p>
 
 <a name="hardware"></a>
@@ -111,9 +111,9 @@ Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lư
 | Thị giác máy | Có pipeline mẫu cho camera dưới và fiducial. Đang tích hợp hệ thống camera. |
 | Feeder tự động | Chưa triển khai theo trạng thái ghi nhận trong tài liệu gốc. |
 
-<a name="contributing"></a>
+<a name="credits"></a>
 
-## Đóng góp
+## Ghi công
 
 LBoizPnP cảm ơn các nhóm phát triển và cộng đồng đã công bố thiết kế, xây dựng phần mềm và duy trì những công cụ mà dự án sử dụng.
 

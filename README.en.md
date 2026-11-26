@@ -18,7 +18,7 @@
   <a href="#getting-started">Getting started</a> ·
   <a href="#resources">Design files</a> ·
   <a href="#status">Status</a> ·
-  <a href="#contributing">Contributing</a>
+  <a href="#credits">Credits</a>
 </p>
 
 <a name="hardware"></a>
@@ -111,9 +111,9 @@ This table summarizes the status recorded in the original project documentation.
 | Machine vision | Example bottom-camera and fiducial pipelines available. Camera integration is in progress. |
 | Automatic feeders | The original project documentation records this work as pending. |
 
-<a name="contributing"></a>
+<a name="credits"></a>
 
-## Contributing
+## Credits
 
 LBoizPnP thanks the developers and communities who published the designs, built the software, and maintain the tools used by this project.
 
