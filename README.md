@@ -44,7 +44,9 @@
 
 ## Kiến trúc điều khiển
 
-![Sơ đồ điều khiển. Camera trên và dưới gửi ảnh về OpenPnP. Lệnh đi từ OpenPnP qua máy chủ Klipper đến mainboard LPC1769 để điều khiển động cơ, bơm, van và đèn.](./Images/LBoizPnP_Control_Architecture.vi.png)
+![Control architecture: cameras, OpenPnP, LBoizBridge, Klipper host, LPC1769 mainboard, feedback inputs, motion and auxiliary outputs.](./Images/LBoizPnP_Control_Architecture.png)
+
+[Chỉnh sửa sơ đồ bằng Draw.io](./Images/LBoizPnP_Control_Architecture.drawio)
 
 OpenPnP gửi G-code qua TCP đến **LBoizBridge**. Bridge chuyển lệnh qua WebSocket đến **Moonraker**, rồi Klipper xử lý chuyển động. Mainboard đọc tín hiệu từ các công tắc hành trình.
 

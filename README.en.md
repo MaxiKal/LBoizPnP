@@ -44,7 +44,9 @@
 
 ## Control architecture
 
-![Control diagram. The top and bottom cameras send images to OpenPnP. Commands go from OpenPnP through the Klipper host to the LPC1769 mainboard, which controls the motors, pump, valve, and lights.](./Images/LBoizPnP_Control_Architecture.en.png)
+![Control architecture: cameras, OpenPnP, LBoizBridge, Klipper host, LPC1769 mainboard, feedback inputs, motion and auxiliary outputs.](./Images/LBoizPnP_Control_Architecture.png)
+
+[Edit the diagram in Draw.io](./Images/LBoizPnP_Control_Architecture.drawio)
 
 OpenPnP sends G-code over TCP to **LBoizBridge**. The bridge relays it over WebSocket to **Moonraker**, and Klipper handles motion. The mainboard reads the endstop signals.
 
