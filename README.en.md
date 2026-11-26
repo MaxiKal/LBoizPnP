@@ -16,7 +16,6 @@
   <a href="#hardware">Hardware</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#resources">Design files</a> ·
-  <a href="#getting-started">Getting started</a> ·
   <a href="#status">Status</a>
 </p>
 
@@ -38,32 +37,16 @@
 
 ## Control architecture
 
-Control commands travel from OpenPnP to the mainboard. The top and bottom cameras send images to OpenPnP for component detection and alignment.
+> **Placement commands**
+>
+> **OpenPnP** → **LBoizBridge** → **Moonraker / Klipper** → **LPC1769 mainboard**
 
-```mermaid
-flowchart TD
-    Camera["Top and bottom cameras"] -.->|"Images"| OpenPnP["OpenPnP"]
-    OpenPnP -->|"G-code over TCP"| Bridge["LBoizBridge"]
-    Bridge -->|"WebSocket"| Moonraker["Moonraker"]
-    Moonraker --> Klipper["Klipper · host"]
-    Klipper -->|"Scheduled motion commands"| Mainboard["LPC1769 mainboard · Klipper MCU"]
-    Mainboard --> Motors["TMC2209 drivers · motors"]
-    Mainboard --> Outputs["Pump · valve · camera lights"]
-    Endstops["Endstops"] --> Mainboard
+| Signal | Role |
+| --- | --- |
+| 📷 **Images** | The top and bottom cameras send images to OpenPnP to locate and align components. |
+| ⚙️ **Machine control** | The mainboard receives commands from Klipper to control the motors, pump, valve, and camera lights. Endstops send signals back to the mainboard. |
 
-    classDef app fill:#dbeafe,stroke:#2563eb,color:#10254a
-    classDef host fill:#f3e8ff,stroke:#9333ea,color:#341556
-    classDef board fill:#dcfce7,stroke:#16a34a,color:#0b3b24
-    class OpenPnP,Camera app
-    class Bridge,Moonraker,Klipper host
-    class Mainboard,Motors,Outputs,Endstops board
-```
-
-- **Placement:** OpenPnP manages placement jobs and component coordinates. [OpenPnP configurations](./OpenPnP)
-- **Communication:** LBoizBridge receives G-code over TCP and sends it to Moonraker over WebSocket. [Bridge setup guide](./Klipper/README.md)
-- **Hardware control:** The Klipper host schedules motion. The LPC1769 MCU executes commands on the board and reads the endstop signals. [Mainboard documentation](./PCB/README.md)
-
-Equivalent pick-and-place software needs a compatible interface to send commands to Klipper.
+OpenPnP sends G-code to LBoizBridge over TCP. The bridge relays commands to Moonraker over WebSocket for Klipper to process. Equivalent pick-and-place software can be used if it can communicate with Klipper. [Configuration guide](./Klipper/README.md)
 
 <a name="resources"></a>
 
@@ -72,20 +55,11 @@ Equivalent pick-and-place software needs a compatible interface to send commands
 | Resource | Contents |
 | --- | --- |
 | [CAD · STL and 3MF](./3D/STLs) | 3D models of the frame assembly, legs, camera mounts, and other assembly parts. |
-| [Electronics · Mainboard and PCB](./PCB/README.md) | Mainboard overview. Dated design packages are in [PCB/Mainboard](./PCB/Mainboard). |
+| [Mainboard](./PCB/README.md) | Mainboard overview. Dated design packages are in [PCB/Mainboard](./PCB/Mainboard). |
 | [Mainboard BOM · 2026-09-20](./PCB/Mainboard/FAB_2026-09-20/BOM) | An example of the parts lists included with a fabrication package. Use the BOM from the same package as your board when ordering parts. |
 | [Firmware · LPC1769](./Bootloader_Firmware/README.md) | Flashing instructions for the DFU bootloader, Katapult, and Klipper firmware. |
 | [Klipper · Bridge and configuration](./Klipper/README.md) | LBoizBridge installation and setup for `printer.cfg` and `macro.pnp.cfg`. |
 | [OpenPnP · Machine configuration](./OpenPnP) | Dated configuration snapshots and [example vision pipelines](./OpenPnP/README.md). |
-
-<a name="getting-started"></a>
-
-## Getting started
-
-1. Start with the [frame CAD and printable part models](./3D/STLs) to identify the legs and mounts.
-2. Choose the [mainboard design package](./PCB/Mainboard) that matches your board revision. Check the schematic before connecting power, motors, and endstops.
-3. Follow the [LPC1769 flashing guide](./Bootloader_Firmware/README.md), then set up [Klipper and LBoizBridge](./Klipper/README.md) with a configuration that matches your hardware.
-4. Open [OpenPnP](./OpenPnP). Check axis directions and endstops before running `Home All`, then calibrate the cameras, nozzle, and pick-and-place locations.
 
 <a name="status"></a>
 
