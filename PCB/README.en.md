@@ -10,8 +10,6 @@ This directory contains the hardware design files for the LBoizPnP mainboard. Th
 
 [![LBoizPnP component-side map showing the motor, vacuum, sensor, light, power, and USB connectors](./images/LBoizPnP_PCB_IO.en.png)](./images/LBoizPnP_PCB_IO.en.png)
 
-[Open the editable Draw.io diagram](./LBoizPnP_PCB_IO.drawio). The file contains **Vietnamese** and **English** pages.
-
 Select the image to view it at full size. Connector names and functions were checked against the [repository’s KiCad design archive](./Mainboard/LBoizPnP_ProjectKiCAD.zip). X-STOP is aligned with Y-STOP and Z-STOP in the illustration.
 
 - **UART** uses connector J9. **Select DC** uses jumper J2.
