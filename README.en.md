@@ -60,15 +60,17 @@ Equivalent pick-and-place software can be used if it can communicate with Klippe
 
 ### 3. Flash the bootloader and configure firmware
 
-1. Choose the Windows + Raspberry Pi or Linux workflow in the [LPC1769 flashing guide](./Bootloader_Firmware/README.en.md). Follow the **DFU bootloader → Katapult → Klipper** sequence for that workflow.
+1. Choose **Method 2: Linux only (lpc21isp)** in the [LPC1769 flashing guide](./Bootloader_Firmware/README.en.md). Use the FT232RL adapter and follow the **DFU bootloader → Katapult → Klipper** sequence.
 2. Install Klipper and Moonraker using the KIAUH section of the flashing guide, then set up [LBoizBridge](./Klipper/README.en.md). Select a suitable configuration from the [Klipper directory](./Klipper). Check `printer.cfg`, `macro.pnp.cfg`, and every file referenced by `[include …]`. Set `[mcu]` to the **USB or UART** interface used by the firmware.
 3. Confirm that Klipper connects to the MCU and that LBoizBridge is running before starting OpenPnP.
 
 ### 4. Configure OpenPnP
 
-1. Close OpenPnP and back up your current configuration directory. OpenPnP 2 typically uses `~/.openpnp2`. [Configuration locations by operating system](https://github.com/openpnp/openpnp/wiki/FAQ#where-are-configuration-and-log-files-located)
+1. Close OpenPnP and back up your current configuration directory. OpenPnP 2 uses these default paths
+   - **Windows** `C:\Users\your_username\.openpnp2\`
+   - **Linux** `/home/your_username/.openpnp2`
 2. Choose a compatible [OpenPnP snapshot](./OpenPnP). Use `machine.xml`, `vision-settings.xml`, `parts.xml`, and `packages.xml` from the same snapshot. Include `boards.xml` and `panels.xml` if you need the associated board or panel data.
-3. Reopen OpenPnP. Set the driver's **host IP address** and TCP port to match LBoizBridge. The repository's bridge uses port `25001`. Select the cameras attached to your machine and refer to the [example vision pipelines](./OpenPnP/README.en.md).
+3. Reopen OpenPnP. In the driver's TCP settings, use **local IP `127.0.0.1`** and **port `25001`** when OpenPnP and LBoizBridge run on the same Klipper host. If OpenPnP runs on another computer, use the LAN IP of the machine running LBoizBridge. Select your cameras and refer to the [example vision pipelines](./OpenPnP/README.en.md).
 
 ### 5. Calibrate and test
 

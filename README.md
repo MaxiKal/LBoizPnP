@@ -60,15 +60,17 @@ Có thể dùng phần mềm gắp đặt tương đương nếu giao tiếp đ�
 
 ### 3. Nạp bootloader và cấu hình firmware
 
-1. Chọn quy trình Windows + Raspberry Pi hoặc Linux trong [hướng dẫn nạp LPC1769](./Bootloader_Firmware/README.md). Làm theo trình tự **DFU bootloader → Katapult → Klipper** của quy trình đã chọn.
+1. Chọn **Cách 2: Chỉ dùng Linux (lpc21isp)** trong [hướng dẫn nạp LPC1769](./Bootloader_Firmware/README.md). Dùng mạch nạp FT232RL và làm theo trình tự **DFU bootloader → Katapult → Klipper**.
 2. Cài Klipper và Moonraker theo mục KIAUH trong hướng dẫn nạp, rồi cài [LBoizBridge](./Klipper/README.md). Chọn bộ cấu hình phù hợp trong [thư mục Klipper](./Klipper). Kiểm tra `printer.cfg`, `macro.pnp.cfg` và các file được gọi bằng `[include …]`. Chỉnh `[mcu]` theo cổng **USB hoặc UART** mà firmware đang dùng.
 3. Xác nhận Klipper kết nối được với MCU và LBoizBridge đã chạy trước khi mở OpenPnP.
 
 ### 4. Cấu hình OpenPnP
 
-1. Thoát OpenPnP và sao lưu thư mục cấu hình hiện tại. Với OpenPnP 2, thư mục này thường là `~/.openpnp2`. [Vị trí cấu hình theo hệ điều hành](https://github.com/openpnp/openpnp/wiki/FAQ#where-are-configuration-and-log-files-located)
+1. Thoát OpenPnP và sao lưu thư mục cấu hình hiện tại. Đường dẫn mặc định của OpenPnP 2 theo hệ điều hành
+   - **Windows** `C:\Users\your_username\.openpnp2\`
+   - **Linux** `/home/your_username/.openpnp2`
 2. Chọn một [bản lưu OpenPnP](./OpenPnP) phù hợp. Dùng cùng một bộ `machine.xml`, `vision-settings.xml`, `parts.xml` và `packages.xml`. Chép thêm `boards.xml` và `panels.xml` nếu cần dữ liệu board hoặc panel đi kèm.
-3. Mở lại OpenPnP. Chỉnh **IP của máy chủ** và cổng TCP của driver cho khớp LBoizBridge. Cổng trong repo là `25001`. Chọn lại camera trên/dưới theo thiết bị trên máy và xem [pipeline thị giác mẫu](./OpenPnP/README.md).
+3. Mở lại OpenPnP. Trong cấu hình TCP của driver, dùng **IP local `127.0.0.1`** và **cổng `25001`** khi OpenPnP và LBoizBridge chạy cùng máy chủ Klipper. Nếu OpenPnP chạy trên máy khác, dùng IP nội mạng của máy chạy LBoizBridge. Chọn lại camera trên/dưới theo thiết bị trên máy và xem [pipeline thị giác mẫu](./OpenPnP/README.md).
 
 ### 5. Hiệu chuẩn và chạy thử
 
