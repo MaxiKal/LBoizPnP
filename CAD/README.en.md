@@ -9,9 +9,7 @@
 ## Complete assembly
 
 - [Download the STEP assembly](./LBoizPnP.step) to view and edit it in STEP-compatible CAD software.
-- [Download Frame.3mf](./Frame.3mf) to view the model and print settings in a compatible slicer.
-
-GitHub does not provide an interactive STEP viewer inside a README. The image above previews the complete assembly.
+- [Download Frame.3mf](./Frame.3mf) to open it in a 3D printing slicer with customized print settings.
 
 ## View individual parts in 3D on GitHub
 

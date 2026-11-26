@@ -9,9 +9,7 @@
 ## Mô hình tổng thể
 
 - [Tải mô hình lắp ráp STEP](./LBoizPnP.step) để mở và chỉnh sửa trong phần mềm CAD hỗ trợ STEP.
-- [Tải tệp Frame.3mf](./Frame.3mf) để xem mô hình và thiết lập in trong phần mềm cắt lớp tương thích.
-
-GitHub chưa hỗ trợ xem tương tác tệp STEP ngay trong README. Ảnh trên là bản xem trước của mô hình tổng thể.
+- [Tải tệp Frame.3mf](./Frame.3mf) để mở trong phần mềm slicer dành cho máy in 3D, với các thông số in đã được tùy chỉnh.
 
 ## Xem chi tiết 3D trên GitHub
 
