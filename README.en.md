@@ -15,6 +15,7 @@
 <p align="center">
   <a href="#hardware">Hardware</a> ·
   <a href="#architecture">Architecture</a> ·
+  <a href="#getting-started">Getting started</a> ·
   <a href="#resources">Design files</a> ·
   <a href="#status">Status</a>
 </p>
@@ -37,16 +38,42 @@
 
 ## Control architecture
 
-> **Placement commands**
->
-> **OpenPnP** → **LBoizBridge** → **Moonraker / Klipper** → **LPC1769 mainboard**
+![Control diagram. The top and bottom cameras send images to OpenPnP. Commands go from OpenPnP through the Klipper host to the LPC1769 mainboard, which controls the motors, pump, valve, and lights.](./Images/LBoizPnP_Control_Architecture.en.png)
 
-| Signal | Role |
-| --- | --- |
-| 📷 **Images** | The top and bottom cameras send images to OpenPnP to locate and align components. |
-| ⚙️ **Machine control** | The mainboard receives commands from Klipper to control the motors, pump, valve, and camera lights. Endstops send signals back to the mainboard. |
+OpenPnP sends G-code over TCP to **LBoizBridge**. The bridge relays it over WebSocket to **Moonraker**, and Klipper handles motion. The mainboard reads the endstop signals.
 
-OpenPnP sends G-code to LBoizBridge over TCP. The bridge relays commands to Moonraker over WebSocket for Klipper to process. Equivalent pick-and-place software can be used if it can communicate with Klipper. [Configuration guide](./Klipper/README.en.md)
+Equivalent pick-and-place software can be used if it can communicate with Klipper. [Configuration guide](./Klipper/README.en.md)
+
+<a name="getting-started"></a>
+
+## Getting started
+
+### 1. Assemble the frame
+
+1. Open the [frame assembly model `Frame.3mf`](./3D/STLs/Frame.3mf) to identify the orientation of the front and rear legs, the X gantry, and the axis mounts. Use the corresponding parts from the [STL directory](./3D/STLs).
+2. Assemble the frame and axes, then fit the Juki nozzle, top and bottom cameras, and light mounts. Check frame squareness, belt tension, and unobstructed travel before applying power.
+
+### 2. Connect the mainboard
+
+1. Disconnect power. Use the [connector map and mainboard documentation](./PCB/README.en.md) to check your board revision, TMC2209 orientation, motor connectors, and endstops.
+2. Wire the pump, valve, lights, and sensors according to the schematic for your board. Check DC IN polarity, the selected supply for the vacuum loads, and the mainboard-to-host connection before applying power.
+
+### 3. Flash the bootloader and configure firmware
+
+1. Choose the Windows + Raspberry Pi or Linux workflow in the [LPC1769 flashing guide](./Bootloader_Firmware/README.en.md). Follow the **DFU bootloader → Katapult → Klipper** sequence for that workflow.
+2. Install Klipper and Moonraker using the KIAUH section of the flashing guide, then set up [LBoizBridge](./Klipper/README.en.md). Select a suitable configuration from the [Klipper directory](./Klipper). Check `printer.cfg`, `macro.pnp.cfg`, and every file referenced by `[include …]`. Set `[mcu]` to the **USB or UART** interface used by the firmware.
+3. Confirm that Klipper connects to the MCU and that LBoizBridge is running before starting OpenPnP.
+
+### 4. Configure OpenPnP
+
+1. Close OpenPnP and back up your current configuration directory. OpenPnP 2 typically uses `~/.openpnp2`. [Configuration locations by operating system](https://github.com/openpnp/openpnp/wiki/FAQ#where-are-configuration-and-log-files-located)
+2. Choose a compatible [OpenPnP snapshot](./OpenPnP). Use `machine.xml`, `vision-settings.xml`, `parts.xml`, and `packages.xml` from the same snapshot. Include `boards.xml` and `panels.xml` if you need the associated board or panel data.
+3. Reopen OpenPnP. Set the driver's **host IP address** and TCP port to match LBoizBridge. The repository's bridge uses port `25001`. Select the cameras attached to your machine and refer to the [example vision pipelines](./OpenPnP/README.en.md).
+
+### 5. Calibrate and test
+
+1. Verify each endstop signal and axis direction at low speed before running `Home All`. Test the cameras, lights, pump, and valve individually.
+2. Use **Issues & Solutions** to calibrate the cameras, nozzle, and placement coordinates. Dry-run one cycle, then test with a single component. [OpenPnP calibration guide](https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration)
 
 <a name="resources"></a>
 

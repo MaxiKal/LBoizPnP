@@ -15,6 +15,7 @@
 <p align="center">
   <a href="#hardware">Phần cứng</a> ·
   <a href="#architecture">Kiến trúc</a> ·
+  <a href="#getting-started">Bắt đầu</a> ·
   <a href="#resources">Tài liệu thiết kế</a> ·
   <a href="#status">Tiến độ</a>
 </p>
@@ -37,16 +38,42 @@
 
 ## Kiến trúc điều khiển
 
-> **Lệnh gắp đặt**
->
-> **OpenPnP** → **LBoizBridge** → **Moonraker / Klipper** → **Mainboard LPC1769**
+![Sơ đồ điều khiển. Camera trên và dưới gửi ảnh về OpenPnP. Lệnh đi từ OpenPnP qua máy chủ Klipper đến mainboard LPC1769 để điều khiển động cơ, bơm, van và đèn.](./Images/LBoizPnP_Control_Architecture.vi.png)
 
-| Tín hiệu | Vai trò |
-| --- | --- |
-| 📷 **Hình ảnh** | Camera trên và dưới gửi ảnh về OpenPnP để xác định và căn chỉnh vị trí linh kiện. |
-| ⚙️ **Điều khiển máy** | Mainboard nhận lệnh từ Klipper để điều khiển động cơ, bơm, van và đèn camera. Công tắc hành trình gửi tín hiệu về mainboard. |
+OpenPnP gửi G-code qua TCP đến **LBoizBridge**. Bridge chuyển lệnh qua WebSocket đến **Moonraker**, rồi Klipper xử lý chuyển động. Mainboard đọc tín hiệu từ các công tắc hành trình.
 
-OpenPnP gửi G-code qua TCP đến LBoizBridge. Bridge chuyển lệnh qua WebSocket đến Moonraker để Klipper xử lý. Có thể dùng phần mềm gắp đặt tương đương nếu giao tiếp được với Klipper. [Hướng dẫn cấu hình](./Klipper/README.md)
+Có thể dùng phần mềm gắp đặt tương đương nếu giao tiếp được với Klipper. [Hướng dẫn cấu hình](./Klipper/README.md)
+
+<a name="getting-started"></a>
+
+## Bắt đầu
+
+### 1. Lắp đặt khung cơ khí
+
+1. Mở [mô hình lắp khung `Frame.3mf`](./3D/STLs/Frame.3mf) để xác định chiều lắp các chân trước/sau, dầm trục X và các gá trục. Dùng đúng chi tiết trong [thư mục STL](./3D/STLs).
+2. Lắp khung và cụm trục, gắn đầu hút Juki, camera trên/dưới và gá đèn. Trước khi cấp nguồn, kiểm tra độ vuông của khung, độ căng đai và hành trình tự do của các trục.
+
+### 2. Kết nối mainboard
+
+1. Ngắt nguồn. Dùng [sơ đồ cổng I/O và tài liệu mainboard](./PCB/README.md) để đối chiếu phiên bản board, chiều cắm driver TMC2209, đầu nối động cơ và công tắc hành trình.
+2. Đấu bơm, van, đèn và cảm biến theo sơ đồ của board. Kiểm tra cực tính DC IN, mức nguồn đã chọn cho tải chân không và dây nối giữa mainboard với máy chủ trước khi cấp nguồn.
+
+### 3. Nạp bootloader và cấu hình firmware
+
+1. Chọn quy trình Windows + Raspberry Pi hoặc Linux trong [hướng dẫn nạp LPC1769](./Bootloader_Firmware/README.md). Làm theo trình tự **DFU bootloader → Katapult → Klipper** của quy trình đã chọn.
+2. Cài Klipper và Moonraker theo mục KIAUH trong hướng dẫn nạp, rồi cài [LBoizBridge](./Klipper/README.md). Chọn bộ cấu hình phù hợp trong [thư mục Klipper](./Klipper). Kiểm tra `printer.cfg`, `macro.pnp.cfg` và các file được gọi bằng `[include …]`. Chỉnh `[mcu]` theo cổng **USB hoặc UART** mà firmware đang dùng.
+3. Xác nhận Klipper kết nối được với MCU và LBoizBridge đã chạy trước khi mở OpenPnP.
+
+### 4. Cấu hình OpenPnP
+
+1. Thoát OpenPnP và sao lưu thư mục cấu hình hiện tại. Với OpenPnP 2, thư mục này thường là `~/.openpnp2`. [Vị trí cấu hình theo hệ điều hành](https://github.com/openpnp/openpnp/wiki/FAQ#where-are-configuration-and-log-files-located)
+2. Chọn một [bản lưu OpenPnP](./OpenPnP) phù hợp. Dùng cùng một bộ `machine.xml`, `vision-settings.xml`, `parts.xml` và `packages.xml`. Chép thêm `boards.xml` và `panels.xml` nếu cần dữ liệu board hoặc panel đi kèm.
+3. Mở lại OpenPnP. Chỉnh **IP của máy chủ** và cổng TCP của driver cho khớp LBoizBridge. Cổng trong repo là `25001`. Chọn lại camera trên/dưới theo thiết bị trên máy và xem [pipeline thị giác mẫu](./OpenPnP/README.md).
+
+### 5. Hiệu chuẩn và chạy thử
+
+1. Kiểm tra tín hiệu từng công tắc hành trình và chiều di chuyển ở tốc độ thấp trước khi chạy `Home All`. Thử riêng camera, đèn, bơm và van.
+2. Dùng **Issues & Solutions** để hiệu chuẩn camera, đầu hút và tọa độ gắp đặt. Chạy khô một chu trình, sau đó thử gắp và đặt một linh kiện để kiểm tra kết quả. [Hướng dẫn hiệu chuẩn OpenPnP](https://github.com/openpnp/openpnp/wiki/Setup-and-Calibration)
 
 <a name="resources"></a>
 
