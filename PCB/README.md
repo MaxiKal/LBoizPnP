@@ -30,7 +30,6 @@ Mainboard LBoizPnP là board điều khiển do dự án tự phát triển trê
 |:---------------- |:------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Schematic**    | **Sơ đồ nguyên lý:** Dùng để tra cứu mạch, kiểm tra logic kết nối và debug tín hiệu điện.                                                              |
 | **BlockDiagram** | **Sơ đồ khối:** Hiển thị tổng quan luồng điện áp và kiến trúc giao tiếp của các phân hệ trên board.                                                       |
-| [**Sơ đồ I/O · Draw.io**](./LBoizPnP_PCB_IO.drawio) | Bản có thể chỉnh sửa của sơ đồ cổng I/O trên board. |
 | **Gerber**       | **File sản xuất PCB:** Gói gọn toàn bộ các lớp mạch (Đồng, lụa, mặt nạ hàn). Nén sẵn để upload trực tiếp lên JLCPCB, PCBWay...                         |
 | **BOM**          | **Danh sách linh kiện (Bill of Materials):** Đã được chuẩn hóa định dạng, chứa cột MPN và Số lượng, sẵn sàng nạp vào công cụ BOM Tool của LCSC/JLCPCB. |
 | **AssemblyTop**  | **Bản vẽ lắp ráp (Mặt Top):** Sơ đồ linh kiện loại bỏ các thông số Value thừa, giúp định vị nhanh chân cắm và chiều linh kiện khi hàn tay.             |

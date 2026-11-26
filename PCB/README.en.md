@@ -30,7 +30,6 @@ The LBoizPnP mainboard was designed in KiCad for the SMT pick-and-place machine.
 | --- | --- |
 | **Schematic** | Trace circuit connections and troubleshoot signals. |
 | **BlockDiagram** | Review power rails and connections between board subsystems. |
-| [**I/O map · Draw.io**](./LBoizPnP_PCB_IO.drawio) | Editable version of the PCB I/O connector map. |
 | **Gerber** | Fabrication archive containing the copper, silkscreen, and solder mask layers. |
 | **BOM** | Parts list with manufacturer part numbers and quantities for sourcing or assembly. |
 | **AssemblyTop** | Top-side assembly drawing for locating connectors and checking component orientation during hand assembly. |
