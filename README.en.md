@@ -107,14 +107,14 @@ The table below summarizes the current progress of each subsystem.
 | Mechanical | Frame and axis assemblies installed. |
 | Software integration | Communication between OpenPnP and Klipper set up. |
 | LPC1769 mainboard | Design files and dated fabrication packages available. |
-| Motion | Axis tuning and repeatability checks in progress. |
-| Machine vision | Complete. |
+| Motion | Axis motion has been configured and checked for direction, homing, and repeatability. |
+| Machine vision | Cameras and OpenPnP vision pipelines are integrated for component and fiducial detection and calibration. |
 | Semi-automatic feeder | In progress. |
 | Nozzle changer | In progress. |
 
 <p align="center">
   <img src="./Images/PassiveFeeder.png" alt="Design render of the PassiveFeeder semi-automatic feeder" width="700">
-  <br><em>Semi-automatic feeder design in progress.</em>
+  <br><em>PassiveFeeder is based on the <a href="https://github.com/opulo-inc/lumenpnp">LumenPnP</a> design and adapted for LBoizPnP.</em>
 </p>
 
 <a name="credits"></a>

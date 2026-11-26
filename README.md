@@ -107,14 +107,14 @@ Bảng dưới đây tóm tắt tiến độ hiện tại của các phân hệ.
 | Cơ khí | Đã lắp ráp khung máy và cụm trục. |
 | Tích hợp phần mềm | Đã thiết lập giao tiếp giữa OpenPnP và Klipper. |
 | Mainboard LPC1769 | Có hồ sơ thiết kế và các gói gia công theo ngày. |
-| Chuyển động | Đang tinh chỉnh thông số trục và kiểm tra độ lặp lại. |
-| Thị giác máy | Đã hoàn thành. |
+| Chuyển động | Đã hoàn thiện cấu hình chuyển động các trục và kiểm tra vận hành, gồm chiều di chuyển, homing và độ lặp lại. |
+| Thị giác máy | Đã tích hợp hệ thống camera và các pipeline thị giác trong OpenPnP để nhận diện linh kiện, fiducial và hỗ trợ hiệu chuẩn. |
 | Feeder bán tự động | Đang triển khai. |
 | Hệ thống đổi nozzle | Đang triển khai. |
 
 <p align="center">
   <img src="./Images/PassiveFeeder.png" alt="Phối cảnh thiết kế feeder bán tự động PassiveFeeder" width="700">
-  <br><em>Thiết kế feeder bán tự động đang triển khai.</em>
+  <br><em>PassiveFeeder dựa trên thiết kế của <a href="https://github.com/opulo-inc/lumenpnp">LumenPnP</a>, được tùy chỉnh cho hệ thống LBoizPnP.</em>
 </p>
 
 <a name="credits"></a>
