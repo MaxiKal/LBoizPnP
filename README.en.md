@@ -17,7 +17,8 @@
   <a href="#architecture">Architecture</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#resources">Design files</a> ·
-  <a href="#status">Status</a>
+  <a href="#status">Status</a> ·
+  <a href="#contributing">Contributing</a>
 </p>
 
 <a name="hardware"></a>
@@ -109,6 +110,26 @@ This table summarizes the status recorded in the original project documentation.
 | Motion | Axis tuning and repeatability checks in progress. |
 | Machine vision | Example bottom-camera and fiducial pipelines available. Camera integration is in progress. |
 | Automatic feeders | The original project documentation records this work as pending. |
+
+<a name="contributing"></a>
+
+## Contributing
+
+You can report issues or suggest improvements to the hardware, firmware, OpenPnP configuration, and documentation. When reporting an issue, include the board revision or configuration you are using and the steps to reproduce it. In a pull request, describe the change and how you tested it.
+
+### Software used
+
+| Software | Role in LBoizPnP |
+| --- | --- |
+| **KiCad** | Creates the schematic, PCB layout, and fabrication files for the LPC1769 mainboard. [Mainboard documentation](./PCB/README.en.md) |
+| **Shapr3D** | Models the frame and mechanical parts in 3D. [CAD and STL files](./3D/STLs) |
+| **Bambu Studio** | Arranges parts on build plates and stores print settings. [`Frame.3mf` print project](./3D/STLs/Frame.3mf) |
+| **OpenPnP** | Manages placement jobs, camera calibration, and image processing. [Machine configurations and vision pipelines](./OpenPnP/README.en.md) |
+| **KIAUH** | Installs Klipper, Moonraker, and Mainsail on the Linux host. [Installation guide](./Bootloader_Firmware/README.en.md) |
+| **Klipper** | Controls motion and I/O through the LPC1769 MCU. [Klipper configuration](./Klipper/README.en.md) |
+| **Moonraker and LBoizBridge** | Relay G-code from OpenPnP to Klipper over TCP and WebSocket. [LBoizBridge source](./Klipper/lboizbridge.py) |
+| **Mainsail** | Provides a web interface for Klipper status and configuration files. [Example configuration](./Klipper/2026-09-18/mainsail.cfg) |
+| **Katapult** | Bootloader used to flash Klipper firmware onto the LPC1769. [Flashing guide](./Bootloader_Firmware/README.en.md) |
 
 ## Credits
 

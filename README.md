@@ -17,7 +17,8 @@
   <a href="#architecture">Kiến trúc</a> ·
   <a href="#getting-started">Bắt đầu</a> ·
   <a href="#resources">Tài liệu thiết kế</a> ·
-  <a href="#status">Tiến độ</a>
+  <a href="#status">Tiến độ</a> ·
+  <a href="#contributing">Đóng góp</a>
 </p>
 
 <a name="hardware"></a>
@@ -109,6 +110,26 @@ Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lư
 | Chuyển động | Đang tinh chỉnh thông số trục và kiểm tra độ lặp lại. |
 | Thị giác máy | Có pipeline mẫu cho camera dưới và fiducial. Đang tích hợp hệ thống camera. |
 | Feeder tự động | Chưa triển khai theo trạng thái ghi nhận trong tài liệu gốc. |
+
+<a name="contributing"></a>
+
+## Đóng góp
+
+Bạn có thể báo lỗi hoặc đề xuất cải tiến cho phần cứng, firmware, cấu hình OpenPnP và tài liệu. Khi báo lỗi, hãy ghi phiên bản board hoặc bộ cấu hình đang dùng và các bước để tái hiện. Khi gửi pull request, hãy mô tả thay đổi và cách bạn đã kiểm tra.
+
+### Phần mềm sử dụng
+
+| Phần mềm | Vai trò trong LBoizPnP |
+| --- | --- |
+| **KiCad** | Thiết kế sơ đồ nguyên lý, layout và file gia công mainboard LPC1769. [Tài liệu mainboard](./PCB/README.md) |
+| **Shapr3D** | Dựng mô hình 3D cho khung và các chi tiết cơ khí. [File CAD và STL](./3D/STLs) |
+| **Bambu Studio** | Sắp xếp chi tiết trên bàn in và lưu thông số in. [Project in `Frame.3mf`](./3D/STLs/Frame.3mf) |
+| **OpenPnP** | Quản lý công việc gắp đặt, hiệu chuẩn camera và xử lý ảnh. [Cấu hình máy và pipeline](./OpenPnP/README.md) |
+| **KIAUH** | Cài Klipper, Moonraker và Mainsail trên máy chủ Linux. [Hướng dẫn cài đặt](./Bootloader_Firmware/README.md) |
+| **Klipper** | Điều khiển chuyển động và các ngõ vào, ngõ ra qua MCU LPC1769. [Cấu hình Klipper](./Klipper/README.md) |
+| **Moonraker và LBoizBridge** | Chuyển lệnh G-code từ OpenPnP tới Klipper qua TCP và WebSocket. [Mã nguồn LBoizBridge](./Klipper/lboizbridge.py) |
+| **Mainsail** | Giao diện web để xem trạng thái Klipper và quản lý tệp cấu hình. [Ví dụ cấu hình](./Klipper/2026-09-18/mainsail.cfg) |
+| **Katapult** | Bootloader dùng để nạp firmware Klipper cho LPC1769. [Hướng dẫn nạp](./Bootloader_Firmware/README.md) |
 
 ## Ghi công
 
