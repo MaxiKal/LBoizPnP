@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./Images/LBoizPnP.png" alt="Phối cảnh 3D của máy LBoizPnP, thể hiện bộ khung chân và cụm đầu hút trên dầm trục X" width="860">
+  <img src="./Images/LBoizPnP.png" alt="Phối cảnh 3D của máy LBoizPnP, thể hiện bộ khung chân và cụm đầu hút trên dầm trục X" width="1000">
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 | **Cảm biến áp suất chân không** | Dùng cảm biến áp suất để xác nhận đầu hút đã đạt ngưỡng chân không khi gắp linh kiện, giúp kiểm tra thao tác gắp chính xác hơn. |
 
 <p align="center">
-  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="540">
+  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="800">
 </p>
 
 <a name="architecture"></a>

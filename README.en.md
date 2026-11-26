@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="./Images/LBoizPnP.png" alt="3D render of LBoizPnP showing the custom frame legs and the toolhead on the X-axis gantry" width="860">
+  <img src="./Images/LBoizPnP.png" alt="3D render of LBoizPnP showing the custom frame legs and the toolhead on the X-axis gantry" width="1000">
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
 | **Vacuum pressure sensing** | A pressure sensor checks whether the nozzle reaches the configured vacuum threshold during pickup for more precise pickup confirmation. |
 
 <p align="center">
-  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Top view of the LBoizPnP v1.2 mainboard with the LPC1769 MCU and stepper driver sockets" width="540">
+  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Top view of the LBoizPnP v1.2 mainboard with the LPC1769 MCU and stepper driver sockets" width="800">
 </p>
 
 <a name="architecture"></a>
