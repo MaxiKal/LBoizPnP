@@ -118,6 +118,6 @@ Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lư
 LBoizPnP cảm ơn các nhóm phát triển và cộng đồng đã công bố thiết kế, xây dựng phần mềm và duy trì những công cụ mà dự án sử dụng.
 
 - **Opulo và cộng đồng LumenPnP** đã công bố thiết kế máy gắp đặt làm nền tảng cho LBoizPnP. [LumenPnP](https://github.com/opulo-inc/lumenpnp)
-- **Nhóm KiCad, Shapr3D và Bambu Lab** phát triển các công cụ dùng để thiết kế mainboard, dựng mô hình cơ khí và chuẩn bị file in 3D. [KiCad](https://www.kicad.org/) · [Shapr3D](https://www.shapr3d.com/) · [Bambu Studio](https://github.com/bambulab/BambuStudio)
+- **Nhóm KiCad và Shapr3D** phát triển các công cụ dùng để thiết kế mainboard và dựng mô hình cơ khí. [KiCad](https://www.kicad.org/) · [Shapr3D](https://www.shapr3d.com/)
 - **Nhóm phát triển và cộng đồng OpenPnP** xây dựng phần mềm gắp đặt, xử lý ảnh và hiệu chuẩn camera cho máy. [OpenPnP](https://github.com/openpnp/openpnp)
-- **Kevin O’Connor và cộng đồng Klipper**, **Eric Callahan (Arksine)**, **dw-0 và các cộng tác viên KIAUH**, cùng **nhóm Mainsail** phát triển các công cụ điều khiển chuyển động, giao tiếp với firmware, nạp firmware và quản lý máy chủ. [Klipper](https://github.com/Klipper3d/klipper) · [Moonraker](https://github.com/Arksine/moonraker) · [Katapult](https://github.com/Arksine/katapult) · [KIAUH](https://github.com/dw-0/kiauh) · [Mainsail](https://github.com/mainsail-crew/mainsail)
+- Cảm ơn các nhóm phát triển công cụ điều khiển máy và quản lý firmware. [Klipper](https://github.com/Klipper3d/klipper) · [Moonraker](https://github.com/Arksine/moonraker) · [Katapult](https://github.com/Arksine/katapult) · [KIAUH](https://github.com/dw-0/kiauh) · [Mainsail](https://github.com/mainsail-crew/mainsail)
