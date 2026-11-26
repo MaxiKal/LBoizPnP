@@ -31,8 +31,6 @@ Tra thứ tự chân và cực tính trong [project KiCad](./Mainboard/LBoizPnP_
 
 [![Sơ đồ mặt linh kiện LBoizPnP với vị trí cổng động cơ, chân không, cảm biến, đèn, nguồn và USB](./images/LBoizPnP_PCB_IO.vi.png)](./images/LBoizPnP_PCB_IO.vi.png)
 
-[Mở tệp sơ đồ để chỉnh sửa bằng Draw.io](./LBoizPnP_PCB_IO.drawio)
-
 ## 📁 Cấu trúc thư mục & File thiết kế (Release Files)
 
 | File             | Chức năng & Mục đích sử dụng                                                                                                                           |
