@@ -112,6 +112,11 @@ The table below summarizes the current progress of each subsystem.
 | Semi-automatic feeder | In progress. |
 | Nozzle changer | In progress. |
 
+<p align="center">
+  <img src="./Images/PassiveFeeder.png" alt="Design render of the PassiveFeeder semi-automatic feeder" width="700">
+  <br><em>Semi-automatic feeder design in progress.</em>
+</p>
+
 <a name="credits"></a>
 
 ## Credits

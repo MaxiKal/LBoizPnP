@@ -112,6 +112,11 @@ Bảng dưới đây tóm tắt tiến độ hiện tại của các phân hệ.
 | Feeder bán tự động | Đang triển khai. |
 | Hệ thống đổi nozzle | Đang triển khai. |
 
+<p align="center">
+  <img src="./Images/PassiveFeeder.png" alt="Phối cảnh thiết kế feeder bán tự động PassiveFeeder" width="700">
+  <br><em>Thiết kế feeder bán tự động đang triển khai.</em>
+</p>
+
 <a name="credits"></a>
 
 ## Ghi công
