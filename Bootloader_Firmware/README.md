@@ -1,5 +1,7 @@
 # Hướng dẫn nạp Firmware Klipper cho mạch LPC1769 (LBoiz)
 
+<p><strong>Tiếng Việt (VN)</strong> · <a href="./README.en.md">English (EN)</a></p>
+
 Hướng dẫn này mô tả quy trình cài đặt và nạp firmware Klipper thông qua Katapult (bootloader) cho board điều khiển sử dụng vi điều khiển **LPC1769**, dùng mạch nạp **FT232RL**.
 
 ## Chọn cách nạp

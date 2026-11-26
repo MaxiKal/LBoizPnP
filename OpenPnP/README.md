@@ -1,12 +1,14 @@
-# OpenPnP Vision Pipelines Collection
+# Pipeline thị giác OpenPnP
 
-Tổng hợp các vision pipeline Openpnp.
+<p><strong>Tiếng Việt (VN)</strong> · <a href="./README.en.md">English (EN)</a></p>
+
+Tổng hợp các pipeline OpenPnP cho camera dưới và nhận diện fiducial.
 
 ---
 
-## 1. Bottom Vision Pipelines
+## 1. Pipeline camera dưới
 
-Default Machine Bottom Vision
+Pipeline mặc định của camera dưới
 
 ```xml
 <cv-pipeline>
@@ -39,7 +41,7 @@ Default Machine Bottom Vision
 </cv-pipeline>
 ```
 
-Nozzle Juki-503
+Đầu hút Juki 503
 
 ```xml
 <cv-pipeline>
@@ -110,7 +112,7 @@ R1206 / C1206 / C1210
 
 ---
 
-## 2. Fiducial Pipelines
+## 2. Pipeline nhận diện fiducial
 
 FIDUCIAL-HOME_1
 
@@ -149,7 +151,7 @@ FIDUCIAL-HOME_2
 </cv-pipeline>
 ```
 
-Fiducial 1mm Mask 2mm
+Fiducial 1 mm với mặt nạ 2 mm
 
 ```xml
 <cv-pipeline>

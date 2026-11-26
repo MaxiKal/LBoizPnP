@@ -1,3 +1,7 @@
+# Klipper và LBoizBridge
+
+<p><strong>Tiếng Việt (VN)</strong> · <a href="./README.en.md">English (EN)</a></p>
+
 ## 1. Cài đặt file Bridge
 
 Cài đặt thư viện `websockets` cho Python:

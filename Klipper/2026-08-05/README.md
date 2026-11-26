@@ -1,5 +1,7 @@
 # Hướng Dẫn Cài Đặt Hệ Thống OpenPnP - Klipper Bridge
 
+<p><strong>Tiếng Việt (VN)</strong> · <a href="./README.en.md">English (EN)</a></p>
+
 Tài liệu này hướng dẫn chi tiết các bước chuẩn bị môi trường và cài đặt phần mềm cầu nối (Bridge) để giao tiếp giữa OpenPnP và Klipper.
 
 ## 1. Các File Và Phần Mềm Cần Chuẩn Bị
