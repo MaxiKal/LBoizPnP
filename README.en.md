@@ -94,13 +94,13 @@ Equivalent pick-and-place software can be used if it can communicate with Klippe
 | [Mainboard BOM · 2026-09-20](./PCB/Mainboard/FAB_2026-09-20/BOM) | An example of the parts lists included with a fabrication package. Use the BOM from the same package as your board when ordering parts. |
 | [Firmware · LPC1769](./Bootloader_Firmware/README.en.md) | Flashing instructions for the DFU bootloader, Katapult, and Klipper firmware. |
 | [Klipper · Bridge and configuration](./Klipper/README.en.md) | LBoizBridge installation and setup for `printer.cfg` and `macro.pnp.cfg`. |
-| [OpenPnP · Machine configuration](./OpenPnP) | Dated configuration snapshots and [example vision pipelines](./OpenPnP/README.en.md). |
+| [OpenPnP · Machine configuration](./OpenPnP) | Dated snapshots include `machine.xml`, `vision-settings.xml`, `parts.xml`, `packages.xml`, `boards.xml`, and `panels.xml`. See the [6-11-2026 configuration snapshot](./OpenPnP/6-11-2026-openpnp) and [example vision pipelines](./OpenPnP/README.en.md). |
 
 <a name="status"></a>
 
-## Documented project status
+## Project status
 
-This table summarizes the status recorded in the original project documentation. See the dated snapshots above for the corresponding design and configuration files.
+The table below summarizes the current progress of each subsystem.
 
 | Subsystem | Recorded status |
 | --- | --- |
@@ -108,8 +108,9 @@ This table summarizes the status recorded in the original project documentation.
 | Software integration | Communication between OpenPnP and Klipper set up. |
 | LPC1769 mainboard | Design files and dated fabrication packages available. |
 | Motion | Axis tuning and repeatability checks in progress. |
-| Machine vision | Example bottom-camera and fiducial pipelines available. Camera integration is in progress. |
-| Automatic feeders | The original project documentation records this work as pending. |
+| Machine vision | Complete. |
+| Semi-automatic feeder | In progress. |
+| Nozzle changer | In progress. |
 
 <a name="credits"></a>
 

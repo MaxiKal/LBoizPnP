@@ -94,13 +94,13 @@ Có thể dùng phần mềm gắp đặt tương đương nếu giao tiếp đ�
 | [BOM mainboard · 2026-09-20](./PCB/Mainboard/FAB_2026-09-20/BOM) | Ví dụ về bộ danh sách linh kiện đi kèm một gói gia công. Khi đặt linh kiện, dùng BOM trong cùng gói với bo mạch đã chọn. |
 | [Firmware · LPC1769](./Bootloader_Firmware/README.md) | Hướng dẫn nạp DFU bootloader, Katapult và firmware Klipper. |
 | [Klipper · Bridge và cấu hình](./Klipper/README.md) | Cài LBoizBridge và cấu hình các tệp `printer.cfg`, `macro.pnp.cfg`. |
-| [OpenPnP · Cấu hình máy](./OpenPnP) | Các bản lưu cấu hình theo ngày và [pipeline thị giác mẫu](./OpenPnP/README.md). |
+| [OpenPnP · Cấu hình máy](./OpenPnP) | Các bản lưu theo ngày gồm `machine.xml`, `vision-settings.xml`, `parts.xml`, `packages.xml`, `boards.xml` và `panels.xml`. Xem [bộ cấu hình ngày 6-11-2026](./OpenPnP/6-11-2026-openpnp) và [pipeline thị giác mẫu](./OpenPnP/README.md). |
 
 <a name="status"></a>
 
-## Tiến độ theo hồ sơ dự án
+## Tiến độ dự án
 
-Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lưu theo ngày ở trên để xem hồ sơ thiết kế và cấu hình tương ứng.
+Bảng dưới đây tóm tắt tiến độ hiện tại của các phân hệ.
 
 | Phân hệ | Trạng thái ghi nhận |
 | --- | --- |
@@ -108,8 +108,9 @@ Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lư
 | Tích hợp phần mềm | Đã thiết lập giao tiếp giữa OpenPnP và Klipper. |
 | Mainboard LPC1769 | Có hồ sơ thiết kế và các gói gia công theo ngày. |
 | Chuyển động | Đang tinh chỉnh thông số trục và kiểm tra độ lặp lại. |
-| Thị giác máy | Có pipeline mẫu cho camera dưới và fiducial. Đang tích hợp hệ thống camera. |
-| Feeder tự động | Chưa triển khai theo trạng thái ghi nhận trong tài liệu gốc. |
+| Thị giác máy | Đã hoàn thành. |
+| Feeder bán tự động | Đang triển khai. |
+| Hệ thống đổi nozzle | Đang triển khai. |
 
 <a name="credits"></a>
 
