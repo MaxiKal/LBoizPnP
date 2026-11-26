@@ -1619,7 +1619,7 @@
         <mxCell id="422" parent="1" value="P2.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="500.4" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="423" parent="1" value="Bơm chân không · 5 V hoặc VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="423" parent="1" value="Bơm chân không" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="534.4" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="424" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -1718,7 +1718,7 @@
         <mxCell id="443" parent="1" value="P2.0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="614.9" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="444" parent="1" value="Van điện từ · 5 V hoặc VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="444" parent="1" value="Van điện từ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="648.9" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="445" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -1817,7 +1817,7 @@
         <mxCell id="464" parent="1" value="P1.26" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="729.4" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="465" parent="1" value="Bơm chân không · 5 V hoặc VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="465" parent="1" value="Bơm chân không" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="763.4" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="466" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -1916,7 +1916,7 @@
         <mxCell id="485" parent="1" value="P1.24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="843.9" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="486" parent="1" value="Van điện từ · 5 V hoặc VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="486" parent="1" value="Van điện từ" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="877.9" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="487" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -2090,7 +2090,7 @@
         <mxCell id="524" parent="1" value="X-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="470" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="525" parent="1" value="Công tắc hành trình · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="525" parent="1" value="Công tắc hành trình" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="504" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="526" parent="1" value="" style="group;" vertex="1">
@@ -2156,7 +2156,7 @@
         <mxCell id="540" parent="1" value="Y-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="541" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="541" parent="1" value="Công tắc hành trình · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="541" parent="1" value="Công tắc hành trình" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="575" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="542" parent="1" value="" style="group;" vertex="1">
@@ -2223,7 +2223,7 @@
         <mxCell id="556" parent="1" value="SENSOR0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="612" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="557" parent="1" value="Cảm biến · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="557" parent="1" value="Cảm biến" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="646" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="558" parent="1" value="" style="group;" vertex="1">
@@ -2289,7 +2289,7 @@
         <mxCell id="572" parent="1" value="Z-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="683" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="573" parent="1" value="Công tắc hành trình · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="573" parent="1" value="Công tắc hành trình" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="717" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="574" parent="1" value="" style="group;" vertex="1">
@@ -2356,7 +2356,7 @@
         <mxCell id="588" parent="1" value="SENSOR1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="754" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="589" parent="1" value="Cảm biến · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="589" parent="1" value="Cảm biến" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="788" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="590" parent="1" value="" style="group;" vertex="1">
@@ -2416,7 +2416,7 @@
         <mxCell id="602" parent="1" value="FAN0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="825" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="603" parent="1" value="Quạt · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="603" parent="1" value="Quạt" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="859" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="604" parent="1" value="" style="group;" vertex="1">
@@ -2477,7 +2477,7 @@
         <mxCell id="616" parent="1" value="LED_UP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="896" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="617" parent="1" value="Đèn camera trên · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="617" parent="1" value="Đèn camera trên" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="930" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="618" parent="1" value="" style="group;" vertex="1">
@@ -2537,7 +2537,7 @@
         <mxCell id="630" parent="1" value="LED_SYS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="967" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="631" parent="1" value="Đèn hệ thống · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="631" parent="1" value="Đèn hệ thống" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="1001" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="632" parent="1" value="" style="group;" vertex="1">
@@ -2598,7 +2598,7 @@
         <mxCell id="644" parent="1" value="LED_DOWN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="1038" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="645" parent="1" value="Đèn camera dưới · nguồn VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="645" parent="1" value="Đèn camera dưới" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="1072" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="646" parent="1" value="" style="group;" vertex="1">
@@ -4598,7 +4598,7 @@
         <mxCell id="422" parent="1" value="P2.1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="500.4" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="423" parent="1" value="Vacuum pump · 5 V or VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="423" parent="1" value="Vacuum pump" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="534.4" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="424" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -4697,7 +4697,7 @@
         <mxCell id="443" parent="1" value="P2.0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="614.9" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="444" parent="1" value="Solenoid valve · 5 V or VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="444" parent="1" value="Solenoid valve" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="648.9" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="445" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -4796,7 +4796,7 @@
         <mxCell id="464" parent="1" value="P1.26" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="729.4" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="465" parent="1" value="Vacuum pump · 5 V or VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="465" parent="1" value="Vacuum pump" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="763.4" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="466" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -4895,7 +4895,7 @@
         <mxCell id="485" parent="1" value="P1.24" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#a4490b;fontStyle=1;" vertex="1">
           <mxGeometry x="124" y="843.9" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="486" parent="1" value="Solenoid valve · 5 V or VIN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="486" parent="1" value="Solenoid valve" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="124" y="877.9" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="487" parent="1" value="" style="edgeStyle=none;noEdgeStyle=1;rounded=0;startArrow=none;endArrow=none;strokeColor=#a4490b;strokeWidth=3;" edge="1">
@@ -5069,7 +5069,7 @@
         <mxCell id="524" parent="1" value="X-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="470" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="525" parent="1" value="Endstop · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="525" parent="1" value="Endstop" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="504" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="526" parent="1" value="" style="group;" vertex="1">
@@ -5135,7 +5135,7 @@
         <mxCell id="540" parent="1" value="Y-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="541" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="541" parent="1" value="Endstop · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="541" parent="1" value="Endstop" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="575" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="542" parent="1" value="" style="group;" vertex="1">
@@ -5202,7 +5202,7 @@
         <mxCell id="556" parent="1" value="SENSOR0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="612" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="557" parent="1" value="Sensor · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="557" parent="1" value="Sensor" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="646" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="558" parent="1" value="" style="group;" vertex="1">
@@ -5268,7 +5268,7 @@
         <mxCell id="572" parent="1" value="Z-STOP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="683" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="573" parent="1" value="Endstop · +5 V" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="573" parent="1" value="Endstop" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="717" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="574" parent="1" value="" style="group;" vertex="1">
@@ -5335,7 +5335,7 @@
         <mxCell id="588" parent="1" value="SENSOR1" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#6444a4;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="754" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="589" parent="1" value="Sensor · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="589" parent="1" value="Sensor" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="788" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="590" parent="1" value="" style="group;" vertex="1">
@@ -5395,7 +5395,7 @@
         <mxCell id="602" parent="1" value="FAN0" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="825" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="603" parent="1" value="Fan · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="603" parent="1" value="Fan" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="859" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="604" parent="1" value="" style="group;" vertex="1">
@@ -5456,7 +5456,7 @@
         <mxCell id="616" parent="1" value="LED_UP" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="896" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="617" parent="1" value="Top camera light · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="617" parent="1" value="Top camera light" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="930" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="618" parent="1" value="" style="group;" vertex="1">
@@ -5516,7 +5516,7 @@
         <mxCell id="630" parent="1" value="LED_SYS" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="967" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="631" parent="1" value="System light · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="631" parent="1" value="System light" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="1001" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="632" parent="1" value="" style="group;" vertex="1">
@@ -5577,7 +5577,7 @@
         <mxCell id="644" parent="1" value="LED_DOWN" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=28;fontColor=#24754b;fontStyle=1;" vertex="1">
           <mxGeometry x="1760" y="1038" width="360" height="33" as="geometry" />
         </mxCell>
-        <mxCell id="645" parent="1" value="Bottom camera light · VIN supply" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
+        <mxCell id="645" parent="1" value="Bottom camera light" style="text;html=0;strokeColor=none;fillColor=none;whiteSpace=nowrap;overflow=visible;align=left;verticalAlign=middle;spacing=0;fontFamily=Segoe UI;fontSize=22;fontColor=#425564;fontStyle=0;" vertex="1">
           <mxGeometry x="1760" y="1072" width="380" height="27" as="geometry" />
         </mxCell>
         <mxCell id="646" parent="1" value="" style="group;" vertex="1">
