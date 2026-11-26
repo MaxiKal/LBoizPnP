@@ -26,9 +26,14 @@
 
 | Hạng mục | Thiết kế trên LBoizPnP |
 | --- | --- |
-| **Bộ khung chân** | Dùng bộ chân trước và sau theo thiết kế riêng, kết hợp với khung nhôm định hình. [Xem mô hình khung và các chi tiết in 3D](./3D/STLs). |
+| **Mainboard LPC1769** | Board điều khiển tự phát triển trên KiCad, có các ngõ kết nối động cơ, công tắc hành trình, cảm biến, bơm, van và đèn camera. [Tài liệu mainboard](./PCB/README.md) |
+| **Firmware Klipper** | Dùng Klipper để điều khiển chuyển động và tích hợp với OpenPnP qua LBoizBridge và Moonraker. [Cấu hình Klipper](./Klipper/README.md) |
+| **Driver TMC2209 rời** | Driver bước cắm trên đế riêng và giao tiếp với MCU qua UART, thuận tiện khi thay thế. |
+| **Khung desktop nhỏ gọn** | Khung nhôm định hình với bộ chân trước và sau thiết kế riêng, chiếm ít diện tích bàn hơn LumenPnP. [Mô hình khung và chi tiết in 3D](./3D/STLs) |
+| **Cơ cấu căng đai** | Thiết kế lại cụm căng và kẹp đai để điều chỉnh độ căng khi lắp và bảo trì. [Chi tiết căng đai](./3D/STLs/BeltTension_x3.stl) |
 | **Đầu hút Juki** | Cụm đầu gắp dùng nozzle Juki. Bơm chân không và van điện từ điều khiển thao tác hút và nhả linh kiện. |
-| **Mainboard LPC1769** | Bo mạch điều khiển tự phát triển trên KiCad, dùng MCU LPC1769, hỗ trợ driver bước TMC2209 qua UART và có ngõ điều khiển bơm, van, đèn camera. [Xem tài liệu mainboard](./PCB/README.md). |
+| **Chiếu sáng bằng LED dây COB** | Dùng LED dây dạng COB cho cụm chiếu sáng camera, tạo dải sáng liên tục ở vùng quan sát. |
+| **Cảm biến áp suất chân không** | Dùng cảm biến áp suất để xác nhận đầu hút đã đạt ngưỡng chân không khi gắp linh kiện, giúp kiểm tra thao tác gắp chính xác hơn. |
 
 <p align="center">
   <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="540">
@@ -50,7 +55,7 @@ Có thể dùng phần mềm gắp đặt tương đương nếu giao tiếp đ�
 
 ### 1. Lắp đặt khung cơ khí
 
-1. Mở [mô hình lắp khung `Frame.3mf`](./3D/STLs/Frame.3mf) để xác định chiều lắp các chân trước/sau, dầm trục X và các gá trục. Dùng đúng chi tiết trong [thư mục STL](./3D/STLs).
+1. In 3D các chi tiết theo [bộ file STL](./3D/STLs) hoặc mở [`Frame.3mf`](./3D/STLs/Frame.3mf) trong phần mềm slicer để dùng các thông số in đã cài sẵn. Kiểm tra cấu hình máy in và vật liệu trước khi in. Khuyến nghị dùng nhựa **PETG hoặc ABS**.
 2. Lắp khung và cụm trục, gắn đầu hút Juki, camera trên/dưới và gá đèn. Trước khi cấp nguồn, kiểm tra độ vuông của khung, độ căng đai và hành trình tự do của các trục.
 
 ### 2. Kết nối mainboard

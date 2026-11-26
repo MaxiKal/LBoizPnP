@@ -26,9 +26,14 @@
 
 | Area | LBoizPnP design |
 | --- | --- |
-| **Frame and legs** | Custom front and rear legs mount to an aluminum extrusion frame. [Browse frame and printable part models](./3D/STLs). |
+| **LPC1769 mainboard** | In-house KiCad board with connections for motors, endstops, sensors, pumps, valves, and camera lighting. [Mainboard documentation](./PCB/README.en.md) |
+| **Klipper firmware** | Klipper handles motion control and integrates with OpenPnP through LBoizBridge and Moonraker. [Klipper configuration](./Klipper/README.en.md) |
+| **Plug-in TMC2209 drivers** | Socketed stepper drivers communicate with the MCU over UART and can be replaced individually. |
+| **Compact desktop frame** | The aluminum extrusion frame uses custom front and rear legs and takes up less bench space than LumenPnP. [Frame and printable part models](./3D/STLs) |
+| **Belt tensioning** | Redesigned belt tensioners and clamps let you adjust belt tension during assembly and maintenance. [Belt tensioner model](./3D/STLs/BeltTension_x3.stl) |
 | **Juki nozzle** | The toolhead uses a Juki nozzle. A vacuum pump and solenoid valve control component pickup and release. |
-| **LPC1769 mainboard** | The in-house KiCad board uses an LPC1769 MCU, supports TMC2209 stepper drivers over UART, and provides outputs for the vacuum pump, valve, and camera lighting. [See the mainboard documentation](./PCB/README.en.md). |
+| **COB LED strip lighting** | COB LED strips provide a continuous band of light in the cameras’ viewing area. |
+| **Vacuum pressure sensing** | A pressure sensor checks whether the nozzle reaches the configured vacuum threshold during pickup for more precise pickup confirmation. |
 
 <p align="center">
   <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Top view of the LBoizPnP v1.2 mainboard with the LPC1769 MCU and stepper driver sockets" width="540">
@@ -50,7 +55,7 @@ Equivalent pick-and-place software can be used if it can communicate with Klippe
 
 ### 1. Assemble the frame
 
-1. Open the [frame assembly model `Frame.3mf`](./3D/STLs/Frame.3mf) to identify the orientation of the front and rear legs, the X gantry, and the axis mounts. Use the corresponding parts from the [STL directory](./3D/STLs).
+1. 3D print the parts from the [STL files](./3D/STLs), or open [`Frame.3mf`](./3D/STLs/Frame.3mf) in your slicer to use the preset print settings. Check the printer and material profiles before printing. **PETG or ABS** is recommended.
 2. Assemble the frame and axes, then fit the Juki nozzle, top and bottom cameras, and light mounts. Check frame squareness, belt tension, and unobstructed travel before applying power.
 
 ### 2. Connect the mainboard
