@@ -1,6 +1,6 @@
 <h1 align="center">LBoizPnP</h1>
 
-<p align="center"><strong>Tiếng Việt (VN)</strong> · <a href="#english-overview">English (EN)</a></p>
+<p align="center"><a href="./README.md"><strong>Tiếng Việt (VN)</strong></a> · <a href="./README.en.md">English (EN)</a></p>
 
 <p align="center">
   <strong>Máy gắp đặt linh kiện SMT phát triển từ LumenPnP</strong><br>
@@ -11,19 +11,6 @@
 <p align="center">
   <img src="./Images/LBoizPnP.png" alt="Phối cảnh 3D của máy LBoizPnP, thể hiện bộ khung chân và cụm đầu hút trên dầm trục X" width="860">
 </p>
-
-<a name="english-overview"></a>
-
-<details>
-<summary><strong>English (EN)</strong></summary>
-
-LBoizPnP is an SMT pick-and-place machine based on [Opulo’s LumenPnP](https://github.com/opulo-inc/lumenpnp). Its main changes are a custom frame and legs, a Juki vacuum nozzle, and an in-house LPC1769 mainboard. It uses OpenPnP or equivalent pick-and-place software with a compatible Klipper interface.
-
-- **Build files:** [Frame and printable parts](./3D/STLs), [mainboard design packages](./PCB/Mainboard), and an [example mainboard BOM](./PCB/Mainboard/FAB_2026-09-20/BOM).
-- **Setup:** Match the design package and configuration to your board revision. Follow the [firmware flashing guide](./Bootloader_Firmware/README.md), set up [Klipper and LBoizBridge](./Klipper/README.md), and load a matching [OpenPnP configuration](./OpenPnP). Check axis directions and endstops before homing, then calibrate cameras and the nozzle.
-- **On this page:** [Hardware](#hardware), [control architecture](#architecture), [design files](#resources), [getting started](#getting-started), and [project status](#status).
-
-</details>
 
 <p align="center">
   <a href="#hardware">Phần cứng</a> ·
