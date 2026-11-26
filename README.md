@@ -1,39 +1,90 @@
-# 🏭 LBoizPnP Machine Project
+<h1 align="center">LBoizPnP</h1>
 
-![Mainboard](Images/LBoizPnP.png)
+<p align="center"><a href="./README.md"><strong>Tiếng Việt (VN)</strong></a> · <a href="./README.en.md">English (EN)</a></p>
 
-## 📊 1. Tiến độ Thực tế Dự án (Project Status Tracking)
+<p align="center">
+  <strong>Máy gắp đặt linh kiện SMT phát triển từ LumenPnP</strong><br>
+  LBoizPnP là bản tùy biến từ dự án <a href="https://github.com/opulo-inc/lumenpnp">LumenPnP của Opulo</a>, với bộ khung chân riêng, đầu hút Juki và mainboard tự phát triển dựa trên LPC1769.
+  <br>Phần mềm điều khiển gắp đặt là <a href="./OpenPnP">OpenPnP</a> hoặc phần mềm tương đương có thể tích hợp với Klipper.
+</p>
 
-Dự án hiện đang được triển khai theo mô hình cơ điện tử song song. Dưới đây là bảng phân rã trạng thái của từng phân hệ tính đến thời điểm hiện tại:
+<p align="center">
+  <img src="./Images/LBoizPnP.png" alt="Phối cảnh 3D của máy LBoizPnP, thể hiện bộ khung chân và cụm đầu hút trên dầm trục X" width="860">
+</p>
 
-| Phân hệ (Subsystem) | Nội dung công việc chi tiết | Trạng thái thực tế | Ghi chú kỹ thuật |
-| :--- | :--- | :---: | :--- |
-| **Cơ khí (Mechanical)** | Thiết kế, gia công khung vỏ và cơ cấu chuyển động dựa trên LumenPnP; tối ưu hóa kích thước nhỏ gọn hơn bản gốc. | 🟢 **Hoàn thành** | Đã lắp ráp phần cứng khung trục cố định. |
-| **Phần mềm (Software Integration)** | Cài đặt Firmware Klipper, thiết lập kiến trúc Host-MCU và cấu hình giao tiếp đồng bộ với phần mềm OpenPnP. | 🟢 **Hoàn thành** | Giao tiếp API và xử lý chuỗi lệnh G-Code ổn định. |
-| **Thiết kế Mainboard (Custom PCB Design)** | Thiết kế Schematic và Layout bo mạch chủ trên KiCad. Tích hợp đế cắm driver động cơ bước TMC2209, khối nguồn hạ áp (Buck 24V sang 5V), hệ thống bảo vệ ngược cực và cụm điều khiển tải cảm (bơm, van). | 🟢 **Đang triển khai** | Đang tối ưu hóa Layout, chuẩn bị xuất file BOM/CPL để gia công SMT. |
-| **Vận hành Trục (Kinematics & Motion)** | Kiểm tra các trục chuyển động (X, Y, Z, C), hiệu chuẩn thông số bước (Step/mm), gia tốc (Acceleration) và công tắc hành trình (Endstops). | 🟢 **Đang thực hiện** | Đang tinh chỉnh độ rung động và độ chính xác lặp lại. |
-| **Hệ thống Cấp phôi (Feeder System)** | Thiết kế cơ khí, chế tạo và lập trình các cụm Feeder tự động đẩy băng linh kiện (Tape Feeders). | 🔴 **Chưa triển khai** | Sẽ bắt đầu sau khi hoàn thiện kiểm tra bộ khung và bo mạch. |
-| **Thị giác Máy (Computer Vision)** | Lắp đặt hệ thống Camera (Top & Bottom Vision), cấu hình OpenPnP nhận diện lỗ băng, viền linh kiện và căn chỉnh tọa độ. | 🟡 **Đang triển khai** | Đợi hoàn thiện hệ thống cơ khí và cụm đầu hút. |
+<p align="center">
+  <a href="#hardware">Phần cứng</a> ·
+  <a href="#architecture">Kiến trúc</a> ·
+  <a href="#resources">Tài liệu thiết kế</a> ·
+  <a href="#getting-started">Bắt đầu</a> ·
+  <a href="#status">Tiến độ</a>
+</p>
 
+<a name="hardware"></a>
 
-## ⚙️ 2. Kiến trúc Hệ thống Tổng quan (System Architecture)
+## Những điểm thay đổi so với LumenPnP
 
-Hệ thống PnP được cấu thành từ sự kết hợp chặt chẽ giữa cơ khí chính xác, bo mạch điều khiển chuyên dụng và phần mềm thời gian thực:
+| Hạng mục | Thiết kế trên LBoizPnP |
+| --- | --- |
+| **Bộ khung chân** | Dùng bộ chân trước và sau theo thiết kế riêng, kết hợp với khung nhôm định hình. [Xem mô hình khung và các chi tiết in 3D](./3D/STLs). |
+| **Đầu hút Juki** | Cụm đầu gắp dùng nozzle Juki. Bơm chân không và van điện từ điều khiển thao tác hút và nhả linh kiện. |
+| **Mainboard LPC1769** | Bo mạch điều khiển tự phát triển trên KiCad, dùng MCU LPC1769, hỗ trợ driver bước TMC2209 qua UART và có ngõ điều khiển bơm, van, đèn camera. [Xem tài liệu mainboard](./PCB/README.md). |
 
-### 2.1. Phân hệ Cơ khí & Khí nén
-* **Khung máy:** Nhôm định hình chất lượng cao kết hợp với các cấu kiện gia công CNC và in 3D chịu lực cao (PETG/ABS). Thiết kế được thu gọn diện tích chiếm dụng (Footprint) tối đa nhằm tăng tính cơ động.
-* **Đầu hút (Toolhead):** Hỗ trợ gắn kim hút linh kiện khí nén (Juki Nozzles). Lực gắp và nhả linh kiện được điều khiển thông qua hệ thống van điện từ và bơm chân không.
+<p align="center">
+  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="540"><br>
+  <em>Mainboard LBoizPnP v1.2 · Phối cảnh 3D</em>
+</p>
 
-### 2.2. Phân hệ Điều khiển & Firmware
-Dự án áp dụng giải pháp phân tán tác vụ xử lý để tối ưu hóa hiệu năng chuyển động:
-* **OpenPnP (Host):** Đóng vai trò là "bộ não trung tâm" chạy trên máy tính. Chịu trách nhiệm xử lý các thuật toán thị giác máy tính (Computer Vision), quản lý danh sách linh kiện (BOM), tối ưu hóa đường đi gắp đặt, và gửi tập lệnh di chuyển xuống hệ thống.
-* **Bo mạch chủ (Custom Mainboard):** Phần cứng trung gian giao tiếp giữa vi điều khiển và các cơ cấu chấp hành. Được thiết kế chuyên biệt để phân bổ nguồn điện an toàn (cách ly nhiễu, bảo vệ quá dòng), điều khiển motor tĩnh lặng qua UART và đóng ngắt các tải công suất (bơm, van, LED).
-* **Klipper (Firmware):** Chạy trực tiếp trên vi điều khiển phối hợp cùng máy tính nhúng. Klipper chịu trách nhiệm tính toán quỹ đạo chuyển động bước nâng cao, bù trừ sai số cơ khí và thực thi các lệnh chuyển động với độ chính xác thời gian thực cực cao.
+<a name="architecture"></a>
 
+## Kiến trúc điều khiển
 
-## 🚀 3. Hướng dẫn Vận hành Cơ bản (Getting Started)
+Luồng dưới đây dùng OpenPnP. Nếu dùng phần mềm tương đương, cần có giao tiếp tương thích để gửi lệnh điều khiển đến Klipper.
 
-1. Kiểm tra toàn bộ kết nối cơ khí và độ căng của dây đai trục X/Y.
-2. Cấp nguồn tổng cho hệ thống.
-3. Khởi động máy chủ chạy phần mềm Klipper và kết nối giao tiếp.
-4. Khởi chạy phần mềm OpenPnP trên máy tính điều khiển, thực hiện lệnh `Home All` để thiết lập điểm gốc tọa độ máy trước khi tiến hành hiệu chuẩn động học chuyên sâu.
+**OpenPnP → LBoizBridge → Moonraker → Klipper → Mainboard LPC1769**
+
+- **OpenPnP** quản lý công việc gắp đặt, tọa độ linh kiện và xử lý ảnh từ camera trên và dưới.
+- **LBoizBridge và Moonraker** chuyển lệnh G-code từ OpenPnP tới Klipper.
+- **Klipper** phối hợp giữa máy chủ và MCU LPC1769 để lập lịch và thực thi chuyển động. Mainboard kết nối với driver động cơ, công tắc hành trình, bơm, van và đèn camera.
+
+<a name="resources"></a>
+
+## Tài liệu thiết kế và cấu hình
+
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Cơ khí · STL và 3MF](./3D/STLs) | File mô hình khung, chân máy, gá camera và các chi tiết lắp ráp. |
+| [Điện tử · Mainboard và PCB](./PCB/README.md) | Giới thiệu bo điều khiển. Gói thiết kế được lưu theo ngày trong [PCB/Mainboard](./PCB/Mainboard). |
+| [BOM mainboard · 2026-09-20](./PCB/Mainboard/FAB_2026-09-20/BOM) | Ví dụ về bộ danh sách linh kiện đi kèm một gói gia công. Khi đặt linh kiện, dùng BOM trong cùng gói với bo mạch đã chọn. |
+| [Firmware · LPC1769](./Bootloader_Firmware/README.md) | Hướng dẫn nạp DFU bootloader, Katapult và firmware Klipper. |
+| [Klipper · Bridge và cấu hình](./Klipper/README.md) | Cài LBoizBridge và cấu hình các tệp `printer.cfg`, `macro.pnp.cfg`. |
+| [OpenPnP · Cấu hình máy](./OpenPnP) | Các bản lưu cấu hình theo ngày và [pipeline thị giác mẫu](./OpenPnP/README.md). |
+| [Cây dữ liệu](./DATA_TREE.md) | Bản chụp cây thư mục và tệp của kho dự án. |
+
+<a name="getting-started"></a>
+
+## Bắt đầu
+
+1. Với phần cơ khí, xem [mô hình khung và chi tiết in 3D](./3D/STLs) để nhận diện bộ chân và các gá lắp.
+2. Chọn đúng gói [thiết kế mainboard](./PCB/Mainboard) theo phiên bản bo. Tra sơ đồ nguyên lý trước khi nối nguồn, động cơ và công tắc hành trình.
+3. Nạp firmware theo [hướng dẫn LPC1769](./Bootloader_Firmware/README.md), sau đó thiết lập [Klipper và LBoizBridge](./Klipper/README.md) với cấu hình phù hợp với phần cứng.
+4. Mở [OpenPnP](./OpenPnP). Kiểm tra chiều trục và công tắc hành trình trước khi chạy `Home All`, sau đó hiệu chuẩn camera, đầu hút và vị trí gắp đặt.
+
+<a name="status"></a>
+
+## Tiến độ theo hồ sơ dự án
+
+Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lưu theo ngày ở trên để xem hồ sơ thiết kế và cấu hình tương ứng.
+
+| Phân hệ | Trạng thái ghi nhận |
+| --- | --- |
+| Cơ khí | Đã lắp ráp khung máy và cụm trục. |
+| Tích hợp phần mềm | Đã thiết lập giao tiếp giữa OpenPnP và Klipper. |
+| Mainboard LPC1769 | Có hồ sơ thiết kế và các gói gia công theo ngày. |
+| Chuyển động | Đang tinh chỉnh thông số trục và kiểm tra độ lặp lại. |
+| Thị giác máy | Có pipeline mẫu cho camera dưới và fiducial. Đang tích hợp hệ thống camera. |
+| Feeder tự động | Chưa triển khai theo trạng thái ghi nhận trong tài liệu gốc. |
+
+## Ghi công
+
+Cảm ơn Opulo và cộng đồng LumenPnP đã công bố thiết kế làm nền tảng cho LBoizPnP. [Kho nguồn LumenPnP](https://github.com/opulo-inc/lumenpnp)
