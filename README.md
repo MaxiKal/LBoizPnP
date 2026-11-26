@@ -31,21 +31,39 @@
 | **Mainboard LPC1769** | Bo mạch điều khiển tự phát triển trên KiCad, dùng MCU LPC1769, hỗ trợ driver bước TMC2209 qua UART và có ngõ điều khiển bơm, van, đèn camera. [Xem tài liệu mainboard](./PCB/README.md). |
 
 <p align="center">
-  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="540"><br>
-  <em>Mainboard LBoizPnP v1.2 · Phối cảnh 3D</em>
+  <img src="./PCB/images/LPC1769_LBoizPnP_v1.2.png" alt="Phối cảnh mặt trên mainboard LBoizPnP v1.2, với MCU LPC1769 và các khe driver động cơ" width="540">
 </p>
 
 <a name="architecture"></a>
 
 ## Kiến trúc điều khiển
 
-Luồng dưới đây dùng OpenPnP. Nếu dùng phần mềm tương đương, cần có giao tiếp tương thích để gửi lệnh điều khiển đến Klipper.
+Luồng điều khiển đi từ OpenPnP đến mainboard. Camera trên và dưới gửi ảnh về OpenPnP để nhận diện và căn chỉnh linh kiện.
 
-**OpenPnP → LBoizBridge → Moonraker → Klipper → Mainboard LPC1769**
+```mermaid
+flowchart TD
+    Camera["Camera trên và dưới"] -.->|"Ảnh"| OpenPnP["OpenPnP"]
+    OpenPnP -->|"G-code qua TCP"| Bridge["LBoizBridge"]
+    Bridge -->|"WebSocket"| Moonraker["Moonraker"]
+    Moonraker --> Klipper["Klipper · máy chủ"]
+    Klipper -->|"Lệnh theo lịch chuyển động"| Mainboard["Mainboard LPC1769 · MCU Klipper"]
+    Mainboard --> Motors["Driver TMC2209 · động cơ"]
+    Mainboard --> Outputs["Bơm · van · đèn camera"]
+    Endstops["Công tắc hành trình"] --> Mainboard
 
-- **OpenPnP** quản lý công việc gắp đặt, tọa độ linh kiện và xử lý ảnh từ camera trên và dưới.
-- **LBoizBridge và Moonraker** chuyển lệnh G-code từ OpenPnP tới Klipper.
-- **Klipper** phối hợp giữa máy chủ và MCU LPC1769 để lập lịch và thực thi chuyển động. Mainboard kết nối với driver động cơ, công tắc hành trình, bơm, van và đèn camera.
+    classDef app fill:#dbeafe,stroke:#2563eb,color:#10254a
+    classDef host fill:#f3e8ff,stroke:#9333ea,color:#341556
+    classDef board fill:#dcfce7,stroke:#16a34a,color:#0b3b24
+    class OpenPnP,Camera app
+    class Bridge,Moonraker,Klipper host
+    class Mainboard,Motors,Outputs,Endstops board
+```
+
+- **Gắp đặt:** OpenPnP quản lý công việc gắp đặt và tọa độ linh kiện. [Cấu hình OpenPnP](./OpenPnP)
+- **Giao tiếp:** LBoizBridge nhận G-code qua TCP và chuyển lệnh tới Moonraker qua WebSocket. [Hướng dẫn cài bridge](./Klipper/README.md)
+- **Điều khiển phần cứng:** Klipper trên máy chủ lập lịch chuyển động. MCU LPC1769 thực thi lệnh trên bo và đọc tín hiệu công tắc hành trình. [Tài liệu mainboard](./PCB/README.md)
+
+Phần mềm gắp đặt tương đương cần có giao tiếp tương thích để gửi lệnh tới Klipper.
 
 <a name="resources"></a>
 
@@ -53,19 +71,18 @@ Luồng dưới đây dùng OpenPnP. Nếu dùng phần mềm tương đương, 
 
 | Tài liệu | Nội dung |
 | --- | --- |
-| [Cơ khí · STL và 3MF](./3D/STLs) | File mô hình khung, chân máy, gá camera và các chi tiết lắp ráp. |
+| [CAD · STL và 3MF](./3D/STLs) | Mô hình 3D của cụm khung, chân máy, gá camera và các chi tiết lắp ráp. |
 | [Điện tử · Mainboard và PCB](./PCB/README.md) | Giới thiệu bo điều khiển. Gói thiết kế được lưu theo ngày trong [PCB/Mainboard](./PCB/Mainboard). |
 | [BOM mainboard · 2026-09-20](./PCB/Mainboard/FAB_2026-09-20/BOM) | Ví dụ về bộ danh sách linh kiện đi kèm một gói gia công. Khi đặt linh kiện, dùng BOM trong cùng gói với bo mạch đã chọn. |
 | [Firmware · LPC1769](./Bootloader_Firmware/README.md) | Hướng dẫn nạp DFU bootloader, Katapult và firmware Klipper. |
 | [Klipper · Bridge và cấu hình](./Klipper/README.md) | Cài LBoizBridge và cấu hình các tệp `printer.cfg`, `macro.pnp.cfg`. |
 | [OpenPnP · Cấu hình máy](./OpenPnP) | Các bản lưu cấu hình theo ngày và [pipeline thị giác mẫu](./OpenPnP/README.md). |
-| [Cây dữ liệu](./DATA_TREE.md) | Bản chụp cây thư mục và tệp của kho dự án. |
 
 <a name="getting-started"></a>
 
 ## Bắt đầu
 
-1. Với phần cơ khí, xem [mô hình khung và chi tiết in 3D](./3D/STLs) để nhận diện bộ chân và các gá lắp.
+1. Xem [mô hình CAD của khung và các chi tiết in 3D](./3D/STLs) để nhận diện bộ chân và các gá lắp.
 2. Chọn đúng gói [thiết kế mainboard](./PCB/Mainboard) theo phiên bản bo. Tra sơ đồ nguyên lý trước khi nối nguồn, động cơ và công tắc hành trình.
 3. Nạp firmware theo [hướng dẫn LPC1769](./Bootloader_Firmware/README.md), sau đó thiết lập [Klipper và LBoizBridge](./Klipper/README.md) với cấu hình phù hợp với phần cứng.
 4. Mở [OpenPnP](./OpenPnP). Kiểm tra chiều trục và công tắc hành trình trước khi chạy `Home All`, sau đó hiệu chuẩn camera, đầu hút và vị trí gắp đặt.
