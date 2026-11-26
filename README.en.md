@@ -115,22 +115,9 @@ This table summarizes the status recorded in the original project documentation.
 
 ## Contributing
 
-You can report issues or suggest improvements to the hardware, firmware, OpenPnP configuration, and documentation. When reporting an issue, include the board revision or configuration you are using and the steps to reproduce it. In a pull request, describe the change and how you tested it.
+LBoizPnP thanks the developers and communities who published the designs, built the software, and maintain the tools used by this project.
 
-### Software used
-
-| Software | Role in LBoizPnP |
-| --- | --- |
-| **KiCad** | Creates the schematic, PCB layout, and fabrication files for the LPC1769 mainboard. [Mainboard documentation](./PCB/README.en.md) |
-| **Shapr3D** | Models the frame and mechanical parts in 3D. [CAD and STL files](./3D/STLs) |
-| **Bambu Studio** | Arranges parts on build plates and stores print settings. [`Frame.3mf` print project](./3D/STLs/Frame.3mf) |
-| **OpenPnP** | Manages placement jobs, camera calibration, and image processing. [Machine configurations and vision pipelines](./OpenPnP/README.en.md) |
-| **KIAUH** | Installs Klipper, Moonraker, and Mainsail on the Linux host. [Installation guide](./Bootloader_Firmware/README.en.md) |
-| **Klipper** | Controls motion and I/O through the LPC1769 MCU. [Klipper configuration](./Klipper/README.en.md) |
-| **Moonraker and LBoizBridge** | Relay G-code from OpenPnP to Klipper over TCP and WebSocket. [LBoizBridge source](./Klipper/lboizbridge.py) |
-| **Mainsail** | Provides a web interface for Klipper status and configuration files. [Example configuration](./Klipper/2026-09-18/mainsail.cfg) |
-| **Katapult** | Bootloader used to flash Klipper firmware onto the LPC1769. [Flashing guide](./Bootloader_Firmware/README.en.md) |
-
-## Credits
-
-Thanks to Opulo and the LumenPnP community for publishing the design that LBoizPnP builds on. [LumenPnP source repository](https://github.com/opulo-inc/lumenpnp)
+- **Opulo and the LumenPnP community** published the pick-and-place design that LBoizPnP builds on. [LumenPnP](https://github.com/opulo-inc/lumenpnp)
+- **The KiCad and Shapr3D teams and Bambu Lab** develop the tools used to design the mainboard, model the mechanical parts, and prepare files for 3D printing. [KiCad](https://www.kicad.org/) · [Shapr3D](https://www.shapr3d.com/) · [Bambu Studio](https://github.com/bambulab/BambuStudio)
+- **The OpenPnP developers and community** build the software used for component placement, machine vision, and camera calibration. [OpenPnP](https://github.com/openpnp/openpnp)
+- **Kevin O’Connor and the Klipper community**, **Eric Callahan (Arksine)**, **dw-0 and the KIAUH contributors**, and **the Mainsail team** develop the tools used for motion control, firmware communication and flashing, and host management. [Klipper](https://github.com/Klipper3d/klipper) · [Moonraker](https://github.com/Arksine/moonraker) · [Katapult](https://github.com/Arksine/katapult) · [KIAUH](https://github.com/dw-0/kiauh) · [Mainsail](https://github.com/mainsail-crew/mainsail)

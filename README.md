@@ -115,22 +115,9 @@ Bảng này tóm tắt trạng thái trong tài liệu gốc. Tra các bản lư
 
 ## Đóng góp
 
-Bạn có thể báo lỗi hoặc đề xuất cải tiến cho phần cứng, firmware, cấu hình OpenPnP và tài liệu. Khi báo lỗi, hãy ghi phiên bản board hoặc bộ cấu hình đang dùng và các bước để tái hiện. Khi gửi pull request, hãy mô tả thay đổi và cách bạn đã kiểm tra.
+LBoizPnP cảm ơn các nhóm phát triển và cộng đồng đã công bố thiết kế, xây dựng phần mềm và duy trì những công cụ mà dự án sử dụng.
 
-### Phần mềm sử dụng
-
-| Phần mềm | Vai trò trong LBoizPnP |
-| --- | --- |
-| **KiCad** | Thiết kế sơ đồ nguyên lý, layout và file gia công mainboard LPC1769. [Tài liệu mainboard](./PCB/README.md) |
-| **Shapr3D** | Dựng mô hình 3D cho khung và các chi tiết cơ khí. [File CAD và STL](./3D/STLs) |
-| **Bambu Studio** | Sắp xếp chi tiết trên bàn in và lưu thông số in. [Project in `Frame.3mf`](./3D/STLs/Frame.3mf) |
-| **OpenPnP** | Quản lý công việc gắp đặt, hiệu chuẩn camera và xử lý ảnh. [Cấu hình máy và pipeline](./OpenPnP/README.md) |
-| **KIAUH** | Cài Klipper, Moonraker và Mainsail trên máy chủ Linux. [Hướng dẫn cài đặt](./Bootloader_Firmware/README.md) |
-| **Klipper** | Điều khiển chuyển động và các ngõ vào, ngõ ra qua MCU LPC1769. [Cấu hình Klipper](./Klipper/README.md) |
-| **Moonraker và LBoizBridge** | Chuyển lệnh G-code từ OpenPnP tới Klipper qua TCP và WebSocket. [Mã nguồn LBoizBridge](./Klipper/lboizbridge.py) |
-| **Mainsail** | Giao diện web để xem trạng thái Klipper và quản lý tệp cấu hình. [Ví dụ cấu hình](./Klipper/2026-09-18/mainsail.cfg) |
-| **Katapult** | Bootloader dùng để nạp firmware Klipper cho LPC1769. [Hướng dẫn nạp](./Bootloader_Firmware/README.md) |
-
-## Ghi công
-
-Cảm ơn Opulo và cộng đồng LumenPnP đã công bố thiết kế làm nền tảng cho LBoizPnP. [Kho nguồn LumenPnP](https://github.com/opulo-inc/lumenpnp)
+- **Opulo và cộng đồng LumenPnP** đã công bố thiết kế máy gắp đặt làm nền tảng cho LBoizPnP. [LumenPnP](https://github.com/opulo-inc/lumenpnp)
+- **Nhóm KiCad, Shapr3D và Bambu Lab** phát triển các công cụ dùng để thiết kế mainboard, dựng mô hình cơ khí và chuẩn bị file in 3D. [KiCad](https://www.kicad.org/) · [Shapr3D](https://www.shapr3d.com/) · [Bambu Studio](https://github.com/bambulab/BambuStudio)
+- **Nhóm phát triển và cộng đồng OpenPnP** xây dựng phần mềm gắp đặt, xử lý ảnh và hiệu chuẩn camera cho máy. [OpenPnP](https://github.com/openpnp/openpnp)
+- **Kevin O’Connor và cộng đồng Klipper**, **Eric Callahan (Arksine)**, **dw-0 và các cộng tác viên KIAUH**, cùng **nhóm Mainsail** phát triển các công cụ điều khiển chuyển động, giao tiếp với firmware, nạp firmware và quản lý máy chủ. [Klipper](https://github.com/Klipper3d/klipper) · [Moonraker](https://github.com/Arksine/moonraker) · [Katapult](https://github.com/Arksine/katapult) · [KIAUH](https://github.com/dw-0/kiauh) · [Mainsail](https://github.com/mainsail-crew/mainsail)
