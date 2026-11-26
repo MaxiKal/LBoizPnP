@@ -5,6 +5,19 @@
 ![Mainboard](images/LPC1769_LBoizPnP_v1.2.png)
 Đây là kho lưu trữ toàn bộ hồ sơ thiết kế phần cứng (Hardware Design Files) cho bo mạch chủ của dự án **LBoizPnP Machine**. Bo mạch được thiết kế chuyên biệt để làm cầu nối trung gian giữa vi điều khiển (chạy Klipper) và các cơ cấu chấp hành cơ điện tử của máy Pick and Place.
 
+## Sơ đồ cổng I/O trên bo
+
+[![Sơ đồ mặt linh kiện LBoizPnP với vị trí cổng động cơ, chân không, cảm biến, đèn, nguồn và USB](./images/LBoizPnP_PCB_IO.vi.png)](./images/LBoizPnP_PCB_IO.vi.png)
+
+[Mở tệp sơ đồ để chỉnh sửa bằng Draw.io](./LBoizPnP_PCB_IO.drawio). Tệp có hai trang **Tiếng Việt** và **English**.
+
+Bấm vào ảnh để xem kích thước đầy đủ. Tên và chức năng đầu nối được đối chiếu với [gói thiết kế KiCad trong repo](./Mainboard/LBoizPnP_ProjectKiCAD.zip). X-STOP được căn thẳng hàng với Y-STOP và Z-STOP trong hình minh họa.
+
+- **UART** dùng đầu nối J9. **Select DC** dùng jumper J2.
+- **Đế TMC2209** dùng chân 7 (STEP), 8 (DIR), 1 (EN) và 4 (UART qua M3). Chân 10 cấp 3,3 V logic, chân 16 cấp VIN động cơ và chân 9, 15 là GND. Chân 11–14 ra động cơ theo thứ tự **1B, 1A, 2A, 2B**.
+- **Cổng động cơ J25** nối với đế driver J24 của trục **C1**, theo đường mạch và chữ in trên bo. **Y1** dùng J23 và đế driver J22.
+- **Ngõ chân không J10–J13** được ghi theo GPIO điều khiển của LPC1769. Bơm dùng `P1.26` và `P2.1`. Van dùng `P1.24` và `P2.0`. Các đầu nối cấp điện cho tải qua mạch đóng ngắt, với nguồn chọn bằng jumper J30–J33. VIN là đường nguồn sau cầu chì. Tra sơ đồ nguyên lý để xác định thứ tự chân và cực tính.
+
 ---
 
 ## 🌟 Tính năng phần cứng nổi bật (Hardware Features)
