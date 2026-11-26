@@ -18,7 +18,7 @@ Nhấn vào tên tệp để mở mô hình STL có thể xoay và phóng to tr�
 | Hình xem trước | Tệp STL | Số lượng |
 | --- | --- | ---: |
 | <img src="./previews/12mm-strip-feeder.png" alt="Mô hình 12mm-strip-feeder.stl" width="300"> | [`12mm-strip-feeder.stl`](./STLs/12mm-strip-feeder.stl) | - |
-| <img src="./previews/8mm-strip-feeder_1x.png" alt="Mô hình 8mm-strip-feeder_1x.stl" width="300"> | [`8mm-strip-feeder.stl`](./STLs/8mm-strip-feeder_1x.stl) | - |
+| <img src="./previews/8mm-strip-feeder_1x.png" alt="Mô hình 8mm-strip-feeder_1x.stl" width="300"> | [`8mm-strip-feeder.stl`](./STLs/8mm-strip-feeder.stl) | - |
 | <img src="./previews/BackLeg_Left_x1.png" alt="Mô hình BackLeg_Left_x1.stl" width="300"> | [`BackLeg_Left_x1.stl`](./STLs/BackLeg_Left_x1.stl) | 1 |
 | <img src="./previews/BackLeg_Right_x1.png" alt="Mô hình BackLeg_Right_x1.stl" width="300"> | [`BackLeg_Right_x1.stl`](./STLs/BackLeg_Right_x1.stl) | 1 |
 | <img src="./previews/BeltClamp_6x.png" alt="Mô hình BeltClamp_6x.stl" width="300"> | [`BeltClamp_6x.stl`](./STLs/BeltClamp_6x.stl) | 6 |
