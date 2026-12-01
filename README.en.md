@@ -2,17 +2,15 @@
   <img src="./Images/LBoizPnP_Banner.png" alt="LBoizPnP — Precision SMT Automation" width="1000">
 </p>
 
-<p align="center"><a href="./README.md">Tiếng Việt (VN)</a> · <a href="./README.en.md"><strong>English (EN)</strong></a></p>
-
 <p align="center">
-  <strong>An SMT pick-and-place machine based on LumenPnP</strong><br>
-  LBoizPnP is a modified build of <a href="https://github.com/opulo-inc/lumenpnp">Opulo’s LumenPnP</a>, with a custom frame and leg design, a Juki nozzle, and an in-house LPC1769 mainboard.
-  <br>Use <a href="./OpenPnP">OpenPnP</a> or equivalent pick-and-place software that can integrate with Klipper.
+  <a href="./README.md">Tiếng Việt (VN)</a> · <a href="./README.en.md"><strong>English (EN)</strong></a>
 </p>
 
-<p align="center">
-  <img src="./Images/LBoizPnP.png" alt="3D render of LBoizPnP showing the custom frame legs and the toolhead on the X-axis gantry" width="1000">
-</p>
+<strong>An SMT pick-and-place machine based on LumenPnP</strong><br>
+LBoizPnP is a modified build of <a href="https://github.com/opulo-inc/lumenpnp">Opulo’s LumenPnP</a>, with a custom frame and leg design, a Juki nozzle, and an in-house LPC1769 mainboard.
+<br>Use <a href="./OpenPnP">OpenPnP</a> or equivalent pick-and-place software that can integrate with Klipper.
+
+<img src="./Images/LBoizPnP.png" alt="3D render of LBoizPnP showing the custom frame legs and the toolhead on the X-axis gantry" width="1000">
 
 <p align="center">
   <a href="#hardware">Hardware</a> ·
