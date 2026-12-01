@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./Images/LBoizPnP_Banner.png" alt="LBoizPnP — Precision SMT Automation" width="460">
+  <img src="./Images/LBoizPnP_Banner.png" alt="LBoizPnP — Precision SMT Automation" width="1000">
 </p>
 
 <p align="center"><a href="./README.md"><strong>Tiếng Việt (VN)</strong></a> · <a href="./README.en.md">English (EN)</a></p>
