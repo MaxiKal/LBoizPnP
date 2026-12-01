@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="./Images/LBoizPnP_Logo.png" alt="Logo LBoizPnP" width="128">
+  <img src="./Images/LBoizPnP_Banner.png" alt="LBoizPnP — Precision SMT Automation" width="460">
 </p>
-
-<h1 align="center">LBoizPnP</h1>
 
 <p align="center"><a href="./README.md"><strong>Tiếng Việt (VN)</strong></a> · <a href="./README.en.md">English (EN)</a></p>
 
