@@ -7,7 +7,7 @@ OPENPNP_LISTEN_PORT = 25001
 
 class KlipperBridge:
     def __init__(self):
-        self.pos = {'x': 0.0, 'y': 0.0, 'z': 0.0, 'c': 0.0}
+        self.pos = {'x': 0.0, 'y': 0.0, 'z': 0.0, 'a': 0.0, 'b': 0.0}
         self.ws = None
         self.openpnp_writer = None
         self.req_id = 1
@@ -15,15 +15,19 @@ class KlipperBridge:
         self.is_calibrating = False
 
     async def connect_moonraker(self):
-        """Duy trì một đường ống WebSocket duy nhất với Klipper"""
         while True:
             try:
                 async with websockets.connect(MOONRAKER_WS) as ws:
                     self.ws = ws
-                    # Đăng ký nhận tọa độ thời gian thực (Push notification)
+                    # Đăng ký nhận toolhead position
                     sub_msg = {
-                        "jsonrpc": "2.0", "method": "printer.objects.subscribe",
-                        "params": {"objects": {"toolhead": ["position"]}, "connection_id": 1},
+                        "jsonrpc": "2.0",
+                        "method": "printer.objects.subscribe",
+                        "params": {
+                            "objects": {
+                                "toolhead": ["position"]
+                            }
+                        },
                         "id": self.req_id
                     }
                     await ws.send(json.dumps(sub_msg))
@@ -32,26 +36,25 @@ class KlipperBridge:
                         data = json.loads(msg)
                         method = data.get("method")
                         
-                        # MỞ KHÓA LUỒNG: Nếu nhận được ID tương ứng từ Moonraker
+                        # Mở khóa các lệnh chờ phản hồi
                         if "id" in data and data["id"] in self.pending_requests:
                             future = self.pending_requests.pop(data["id"])
                             if not future.done():
                                 future.set_result(data)
                                 
-                        # 1. Bắt tọa độ và lưu ngay vào RAM (Cache)
+                        # Bắt cập nhật vị trí toolhead
                         if method == "notify_status_update":
                             try:
-                                p = data["params"][0]["toolhead"]["position"]
-                                self.pos.update({
-                                    'x': p[0] if len(p) > 0 else self.pos['x'],
-                                    'y': p[1] if len(p) > 1 else self.pos['y'],
-                                    'z': p[2] if len(p) > 2 else self.pos['z'],
-                                    'c': p[3] if len(p) > 3 else self.pos['c']
-                                })
-                            except (KeyError, IndexError):
+                                status = data.get("params", [{}])[0]
+                                if "toolhead" in status and "position" in status["toolhead"]:
+                                    p = status["toolhead"]["position"]
+                                    if len(p) > 0: self.pos['x'] = p[0]
+                                    if len(p) > 1: self.pos['y'] = p[1]
+                                    if len(p) > 2: self.pos['z'] = p[2]
+                            except Exception:
                                 pass
                                 
-                        # 2. Bắt Log/Output đẩy ngược về Console OpenPnP
+                        # Đẩy console/log về OpenPnP
                         elif method == "notify_gcode_response":
                             if self.openpnp_writer and not self.openpnp_writer.is_closing():
                                 for line in data.get("params", []):
@@ -59,18 +62,19 @@ class KlipperBridge:
                                 await self.openpnp_writer.drain()
                                 
             except Exception as e:
-                print(f"Mất kết nối Moonraker: {e}. Thử lại sau 2s...")
+                print(f"Mất kết nối Moonraker: {e}. Đang thử lại...")
                 self.ws = None
                 await asyncio.sleep(2)
 
     async def send_gcode(self, cmd, wait=False):
-        """Gửi lệnh G-code trực tiếp qua WebSocket với tùy chọn Blocking"""
         if not self.ws:
             return
         self.req_id += 1
         payload = {
-            "jsonrpc": "2.0", "method": "printer.gcode.script",
-            "params": {"script": cmd}, "id": self.req_id
+            "jsonrpc": "2.0",
+            "method": "printer.gcode.script",
+            "params": {"script": cmd},
+            "id": self.req_id
         }
         
         if wait:
@@ -78,7 +82,10 @@ class KlipperBridge:
             future = loop.create_future()
             self.pending_requests[self.req_id] = future
             await self.ws.send(json.dumps(payload))
-            await future # Khóa luồng này, ép OpenPnP phải chờ Klipper báo done
+            try:
+                await asyncio.wait_for(future, timeout=30.0)
+            except asyncio.TimeoutError:
+                self.pending_requests.pop(self.req_id, None)
         else:
             await self.ws.send(json.dumps(payload))
 
@@ -86,67 +93,84 @@ bridge = KlipperBridge()
 
 async def handle_openpnp(reader, writer):
     bridge.openpnp_writer = writer
-    writer.write("OPENPNP KLIPPER BRIDGE READY!\nok\n".encode('utf-8'))
+    # Gửi chuỗi chào mừng kèm "ok" để OpenPnP xác nhận kết nối
+    writer.write("ok OpenPnP-Klipper-Bridge\n".encode('utf-8'))
     await writer.drain()
 
     try:
         while True:
             line = await reader.readline()
-            if not line: break
-            cmd = line.decode('utf-8').strip()
-            if not cmd: continue
+            if not line:
+                break
+            cmd = line.decode('utf-8', errors='ignore').strip()
+            if not cmd:
+                continue
 
-            # [GIỮ NGUYÊN] 1. M114 (Đọc tọa độ)
+            # Bóc tách và cập nhật vị trí A/B giả lập ngay trong Python khi có G1/G92
+            if cmd.startswith("G1") or cmd.startswith("G0") or cmd.startswith("G92"):
+                for part in cmd.split():
+                    if part.startswith("A") and len(part) > 1:
+                        try: bridge.pos['a'] = float(part[1:])
+                        except ValueError: pass
+                    elif part.startswith("B") and len(part) > 1:
+                        try: bridge.pos['b'] = float(part[1:])
+                        except ValueError: pass
+
+            # 1. Lệnh đọc tọa độ M114
             if cmd.startswith("M114"):
                 p = bridge.pos
-                writer.write(f"X:{p['x']:.4f} Y:{p['y']:.4f} Z:{p['z']:.4f} C:{p['c']:.4f}\nok\n".encode('utf-8'))
-                
-            # [THÊM MỚI] 2. Bẫy lệnh M220 để bật/tắt cơ chế Block luồng
+                resp = f"X:{p['x']:.4f} Y:{p['y']:.4f} Z:{p['z']:.4f} A:{p['a']:.4f} B:{p['b']:.4f}\nok\n"
+                writer.write(resp.encode('utf-8'))
+
+            # 2. Lệnh bẫy tốc độ M220
             elif cmd.startswith("M220"):
-                # Nếu tỷ lệ khác 100%, máy đang chạy Calibration
-                if "S100" not in cmd: 
-                    bridge.is_calibrating = True
-                else:
-                    bridge.is_calibrating = False
+                bridge.is_calibrating = ("S100" not in cmd)
                 await bridge.send_gcode(cmd, wait=False)
                 writer.write("ok\n".encode('utf-8'))
 
-            # [GIỮ NGUYÊN] 3. G28 và M400 (BẮT BUỘC CHỜ - BLOCKING)
+            # 3. Homing G28 và M400
             elif cmd.startswith("G28") or "M400" in cmd:
                 if cmd.startswith("G28") and "M400" not in cmd:
                     cmd += "\nM400"
-                await bridge.send_gcode(cmd, wait=True) 
+                await bridge.send_gcode(cmd, wait=True)
                 writer.write("ok\n".encode('utf-8'))
-                
-            # [CẬP NHẬT] 4. G0/G1: Rẽ nhánh tối ưu
+
+            # 4. Di chuyển G0 / G1
             elif cmd.startswith("G0") or cmd.startswith("G1"):
                 if bridge.is_calibrating:
-                    # Đang đo Calibrate: Chèn M400, ép Klipper phanh lại và chờ hoàn tất
-                    sync_cmd = cmd + "\nM400"
-                    await bridge.send_gcode(sync_cmd, wait=True)
+                    await bridge.send_gcode(cmd + "\nM400", wait=True)
                 else:
-                    # Đang gắp thực tế: Bắn thẳng vào Planner Buffer, không chờ
                     await bridge.send_gcode(cmd, wait=False)
-                writer.write("ok\n".encode('utf-8')) 
-                
-            # [CẬP NHẬT] 5. Các lệnh G-code khác (M42, M226...)
+                writer.write("ok\n".encode('utf-8'))
+
+            # 5. Các lệnh khác (G21, G90, M84, M42...)
             else:
                 await bridge.send_gcode(cmd, wait=False)
-                writer.write("ok\n".encode('utf-8')) 
-                
+                writer.write("ok\n".encode('utf-8'))
+
             await writer.drain()
-            
+
     except Exception as e:
-        print(f"OpenPnP disconnect: {e}")
+        print(f"Phiên kết nối OpenPnP đóng do: {e}")
     finally:
         bridge.openpnp_writer = None
-        writer.close()
+        try:
+            writer.close()
+            await writer.wait_closed()
+        except Exception:
+            pass
 
 async def main():
     asyncio.create_task(bridge.connect_moonraker())
-    server = await asyncio.start_server(handle_openpnp, '0.0.0.0', OPENPNP_LISTEN_PORT)
-    print(f"Bridge G-code tốc độ cao sẵn sàng tại Port {OPENPNP_LISTEN_PORT}...")
-    await server.serve_forever()
+    server = await asyncio.start_server(
+        handle_openpnp, 
+        '0.0.0.0', 
+        OPENPNP_LISTEN_PORT, 
+        reuse_address=True
+    )
+    print(f"Bridge sẵn sàng tại Port {OPENPNP_LISTEN_PORT}...")
+    async with server:
+        await server.serve_forever()
 
 if __name__ == '__main__':
     asyncio.run(main())
